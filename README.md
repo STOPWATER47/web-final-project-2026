@@ -1,107 +1,108 @@
-# 결담 인테리어 (GYEOLDAM Interior)
+# 기획서
 
-> 나무의 결처럼, 사는 사람의 결을 담는 집 — 가상 인테리어 스튜디오 웹사이트
+<div align="center">
 
-기초웹개발론 기말 프로젝트 · 반응형 브랜드 웹사이트
+### 결담 인테리어 &nbsp;·&nbsp; GYEOLDAM Interior
 
----
+나무의 결처럼, 사는 사람의 결을 담는 집
 
-## 1. 기획 개요
+<br>
 
-| 항목 | 내용 |
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![Swiper](https://img.shields.io/badge/Swiper-6332F6?style=flat-square&logo=swiper&logoColor=white) ![AOS](https://img.shields.io/badge/AOS-2B2420?style=flat-square) ![Flatpickr](https://img.shields.io/badge/Flatpickr-569FF7?style=flat-square)
+
+</div>
+
+<br>
+
+## 1. 주제 · 브랜드명 · 타깃
+
+| 주제 | 브랜드명 | 타깃 |
+| :---: | :---: | :---: |
+| 기업·서비스 <br><sub>아파트 인테리어 디자인 스튜디오</sub> | 결담 인테리어 <br><sub>GYEOLDAM Interior · 가상 브랜드</sub> | 첫 집을 꾸미는 20~30대 <br><sub>1인 가구 · 신혼부부</sub> |
+
+> 시공 사례와 평형별 패키지를 보여 주고, 상담 문의로 연결하는 것이 목표입니다.
+
+**디자인 방향** <sub>월넛 우드 · 웜 화이트 · 올리브 그린의 따뜻하고 차분한 주거 공간</sub>
+
+| 구분 | 색상 |
 | --- | --- |
-| 주제 | 기업·서비스 — 아파트 인테리어 디자인 스튜디오 |
-| 브랜드명 | 결담 인테리어 (GYEOLDAM Interior) · 가상 브랜드 |
-| 콘셉트 | 월넛 우드 · 웜 화이트 · 올리브 그린의 따뜻하고 차분한 주거 공간 |
-| 타깃 | 첫 집을 꾸미는 20~30대 1인 가구 · 신혼부부 |
-| 목표 | 시공 사례와 평형별 패키지를 보여 주고, 상담 문의로 연결 |
+| 라이트 | ![](https://img.shields.io/badge/배경-F3EEE7?style=flat-square) ![](https://img.shields.io/badge/글자-2B2420?style=flat-square) ![](https://img.shields.io/badge/월넛-6B4A35?style=flat-square) ![](https://img.shields.io/badge/올리브-5F5E3A?style=flat-square) |
+| 다크 | ![](https://img.shields.io/badge/배경-1C1916?style=flat-square) ![](https://img.shields.io/badge/카드-2A2521?style=flat-square) ![](https://img.shields.io/badge/글자-EDE6DC?style=flat-square) |
 
-## 2. 디자인 방향
+- 공간 사진은 Unsplash의 한 작가 사진으로 통일해 색감 · 조명의 일관성을 유지
+- 히어로는 큰 브랜드명 글자가 배경을 지운 소파 **뒤로** 들어가는 레이아웃
 
-| 항목 | 내용 |
-| --- | --- |
-| 메인 색상 | 배경 웜 아이보리 `#F3EEE7` · 글자 다크 브라운 `#2B2420` |
-| 포인트 색상 | 월넛 `#6B4A35` · 올리브 `#5F5E3A` |
-| 다크모드 | 배경 `#1C1916` · 카드 `#2A2521` · 글자 `#EDE6DC` |
-| 사진 | Unsplash 무료 사진 · 공간 사진은 한 작가(Prydumano Design)의 사진으로 통일해 색감 · 조명 일관성 유지 |
-| 포인트 디자인 | 히어로의 큰 브랜드명 글자가 배경을 지운 소파 뒤로 들어가는 레이아웃 (position · z-index) |
-| 모서리 | 사진 · 카드 모두 둥근 모서리 통일 |
+<br>
 
-## 3. 페이지 구성
+## 2. 페이지 구성 (섹션 4개 이상)
 
-### 메인 페이지 (index.html)
+**메인 페이지** `index.html`
 
-| 순서 | 섹션 | 내용 | 레이아웃 |
-| --- | --- | --- | --- |
-| 1 | 히어로 | 큰 브랜드명 `GYEOLDAM` + 글자 앞에 놓인 소파 (배경 없는 PNG) + 슬로건 · 키워드 태그 | 큰 글자 · 가구 겹침 (z-index) |
-| 2 | 브랜드 소개 | 공간 철학 문장 + 시공 실적 숫자 4개 (설립 연도 · 시공 세대 수 등) | 왼쪽 제목 · 오른쪽 문장 + 숫자 4칸 |
-| 3 | 시공 사례 | 거실 · 주방 · 다이닝 등 시공 사진, 클릭 시 상세 모달 | 슬라이더 (Swiper) |
-| 4 | 평형별 패키지 | 20평대 · 30평대 · 40평대 인테리어 패키지 | 세로로 긴 둥근 카드 3개, 사진 위 글자 |
-| 5 | 진행 과정 | 상담 → 실측 · 디자인 → 시공 → 입주 4단계 | 번호가 있는 가로 단계 |
-| 6 | 상담 배너 | "우리 집의 결을 찾아보세요" + 문의하기 버튼 | 사진 배경의 어두운 전체 폭 배너 |
+| | 섹션 | 내용 | 레이아웃 |
+| :---: | --- | --- | --- |
+| 01 | 히어로 | 큰 브랜드명 + 글자 앞의 소파 + 슬로건 · 키워드 태그 | 글자 · 가구 겹침 |
+| 02 | 브랜드 소개 | 공간 철학 문장 + 시공 실적 숫자 4개 | 좌우 분할 + 숫자 4칸 |
+| 03 | 시공 사례 | 공간별 시공 사진, 클릭 시 상세 모달 | 슬라이더 |
+| 04 | 평형별 패키지 | 20평대 · 30평대 · 40평대 패키지 | 세로형 둥근 카드 3개 |
+| 05 | 진행 과정 | 상담 → 실측 · 디자인 → 시공 → 입주 | 번호형 가로 단계 |
+| 06 | 상담 배너 | 상담 유도 문구 + 문의하기 버튼 | 사진 배경 전체 폭 배너 |
 
-※ 섹션마다 레이아웃을 다르게 구성하여 디자인 중복을 피함
+<sub>※ 섹션마다 레이아웃을 다르게 구성해 디자인 중복을 피함</sub>
 
-### 문의하기 페이지 (contact.html)
+**문의하기 페이지** `contact.html`
 
-| 입력 항목 | 필수 여부 | 검사 |
+| 입력 항목 | 필수 | 검사 |
+| --- | :---: | --- |
+| 이름 | ✔ | 빈 값 |
+| 이메일 | ✔ | 빈 값 · 이메일 형식 |
+| 연락처 | ✔ | 빈 값 |
+| 평형 | | - |
+| 상담 희망일 | | 달력에서 선택 |
+| 문의 내용 | | - |
+
+<sub>검증 실패 시 입력창에 에러 표시 · 에러 메시지 / 통과 시 성공 모달 표시 (실제 전송 없음)</sub>
+
+**공통**
+
+- 헤더 : 로고 · GNB · 다크모드 토글 · 모바일 햄버거 메뉴
+- 푸터 : 브랜드명 · 주소 · 연락처(가상) · 사진 출처
+- 로고를 누르면 메인으로, GNB의 문의하기를 누르면 문의하기 페이지로 이동
+
+<br>
+
+## 3. 사용할 라이브러리와 이유
+
+| 라이브러리 | 위치 | 이유 |
 | --- | --- | --- |
-| 이름 | 필수 | 빈 값 검사 |
-| 이메일 | 필수 | 빈 값 · 이메일 형식 검사 |
-| 연락처 | 필수 | 빈 값 검사 |
-| 평형 (20평대 · 30평대 · 40평대) | 선택 | - |
-| 상담 희망일 | 선택 | 날짜 선택 (Flatpickr) |
-| 문의 내용 | 선택 | - |
+| **Swiper** | 메인 · 시공 사례 | 사진이 핵심인 인테리어 사례를 좁은 공간에서 넘겨 볼 수 있도록 |
+| **AOS** | 메인 · 각 섹션 | 스크롤할 때 섹션이 차례로 나타나 공간을 둘러보는 느낌을 주기 위해 |
+| **Flatpickr** | 문의 · 상담 희망일 | 날짜를 달력에서 골라 형식 오류와 입력 실수를 줄이기 위해 |
 
-- 검증 실패 시 해당 입력창 아래 에러 메시지 표시
-- 검증 통과 시 "상담 신청이 완료되었습니다" 성공 모달 표시 (실제 전송 없음)
+<br>
 
-### 공통
+## 4. 필수 요건 배치 계획
 
-- 헤더 : 로고 · GNB (홈 · 브랜드 소개 · 시공 사례 · 패키지 · 문의하기) · 다크모드 토글 · 모바일 햄버거 메뉴
-- 푸터 : 브랜드명 · 주소(가상) · 연락처(가상) · 사진 출처 · 저작권 표시
-
-## 4. 사용할 라이브러리와 이유
-
-| 라이브러리 | 사용 위치 | 이유 |
-| --- | --- | --- |
-| Swiper | 메인 - 시공 사례 | 인테리어는 사진이 핵심이므로 여러 시공 사진을 넘겨 보는 슬라이더로 구성 |
-| Flatpickr | 문의 - 상담 희망일 | 날짜를 직접 입력하지 않고 달력에서 골라 입력 실수를 줄임 |
-| AOS | 메인 - 각 섹션 | 스크롤할 때 섹션이 자연스럽게 나타나 공간을 둘러보는 느낌 연출 |
-
-## 5. 필수 요건 배치 계획
-
-| 필수 요건 | 적용 위치 |
+| 요건 | 적용 위치 |
 | --- | --- |
-| 1. 반응형 | 두 페이지 모두 PC · 태블릿 · 모바일 대응 / 모바일에서 GNB → 햄버거 메뉴 전환 |
-| 2. 다크모드 | 헤더의 토글 버튼 / CSS 변수로 두 페이지 전체 색상 전환 |
-| 3. 모달 | 메인 - 시공 사례 클릭 시 상세 모달 / 문의 - 제출 성공 모달 |
-| 4. 폼 에러 확인 | 문의 페이지 - 이름 · 이메일 · 연락처 필수 검사 + 이메일 형식 검사 + 에러 메시지 |
-| 5. 라이브러리 | Swiper (시공 사례 슬라이더) · Flatpickr (상담 희망일) · AOS (스크롤 애니메이션) |
+| 반응형 | 두 페이지 모두 PC · 태블릿 · 모바일 대응, 모바일에서 GNB → 햄버거 메뉴 |
+| 다크모드 | 헤더 토글 → body에 `dark-mode` 클래스, CSS 변수로 두 페이지 전체 색상 전환 |
+| 모달 | 메인 시공 사례 상세 모달 · 문의 제출 성공 모달 |
+| 폼 에러 확인 | 이름 · 이메일 · 연락처 필수 검사 + 이메일 형식 검사 + 에러 메시지 |
+| 라이브러리 | Swiper · AOS · Flatpickr |
 
-## 6. 이미지 출처
+<br>
 
-모든 사진은 Unsplash 라이선스에 따라 무료로 사용 가능한 사진
+<details>
+<summary><b>이미지 출처</b> <sub>Unsplash 무료 사진</sub></summary>
 
-| 사용 위치 | 사진 |
+<br>
+
+| 위치 | 사진 |
 | --- | --- |
-| 히어로 (소파 · 배경 제거 후 사용) | https://unsplash.com/photos/4Co4l84sJWg |
-| 브랜드 소개 | https://unsplash.com/photos/VZ2z8ozzy10 |
-| 시공 사례 | https://unsplash.com/photos/t0uOEEuAy1M · https://unsplash.com/photos/1Uw-a7Os5rk · https://unsplash.com/photos/vYlmRFIsCIk · https://unsplash.com/photos/kE6Luqa4bBQ · https://unsplash.com/photos/So4OCymi_c4 · https://unsplash.com/photos/mqlKz6qnafk |
-| 평형별 패키지 | https://unsplash.com/photos/khtBWc3U57Q · https://unsplash.com/photos/qBlGjl1Taq0 · https://unsplash.com/photos/KyWwFZkcaUU |
-| 상담 배너 | https://unsplash.com/photos/bf-PEKzhBSA |
+| 히어로 (배경 제거) | [4Co4l84sJWg](https://unsplash.com/photos/4Co4l84sJWg) |
+| 브랜드 소개 | [VZ2z8ozzy10](https://unsplash.com/photos/VZ2z8ozzy10) |
+| 시공 사례 | [t0uOEEuAy1M](https://unsplash.com/photos/t0uOEEuAy1M) · [1Uw-a7Os5rk](https://unsplash.com/photos/1Uw-a7Os5rk) · [vYlmRFIsCIk](https://unsplash.com/photos/vYlmRFIsCIk) · [kE6Luqa4bBQ](https://unsplash.com/photos/kE6Luqa4bBQ) · [So4OCymi_c4](https://unsplash.com/photos/So4OCymi_c4) · [mqlKz6qnafk](https://unsplash.com/photos/mqlKz6qnafk) |
+| 평형별 패키지 | [khtBWc3U57Q](https://unsplash.com/photos/khtBWc3U57Q) · [qBlGjl1Taq0](https://unsplash.com/photos/qBlGjl1Taq0) · [KyWwFZkcaUU](https://unsplash.com/photos/KyWwFZkcaUU) |
+| 상담 배너 | [bf-PEKzhBSA](https://unsplash.com/photos/bf-PEKzhBSA) |
 
-## 7. 제작 기준
-
-- 실제 브랜드 로고 · 이미지 사용 없이 가상 브랜드로 제작
-- 레퍼런스는 레이아웃 · 분위기만 참고하고 디자인과 내용은 직접 구성
-- 장바구니 · 결제 · 로그인 기능 제외, 화면 중심 제작
-
-## 8. 일정
-
-| 날짜 | 작업 |
-| --- | --- |
-| 12/4 | 저장소 생성 · dev 브랜치 · 기획서 커밋 · 공통 헤더/푸터 제작 |
-| 12/8 | 메인 페이지 섹션 제작 · 라이브러리 연결 |
-| 12/11 | 문의 페이지 · 폼 검증 · 모달 · 다크모드 |
-| ~ 12/17 | 반응형 점검 · validator 검사 · 최종 제출 |
+</details>
