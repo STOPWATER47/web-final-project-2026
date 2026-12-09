@@ -92,17 +92,3 @@
 
 <br>
 
-<details>
-<summary><b>이미지 출처</b> <sub>Unsplash 무료 사진</sub></summary>
-
-<br>
-
-| 위치 | 사진 |
-| --- | --- |
-| 히어로 (배경 제거) | [4Co4l84sJWg](https://unsplash.com/photos/4Co4l84sJWg) |
-| 브랜드 소개 | [VZ2z8ozzy10](https://unsplash.com/photos/VZ2z8ozzy10) |
-| 시공 사례 | [t0uOEEuAy1M](https://unsplash.com/photos/t0uOEEuAy1M) · [1Uw-a7Os5rk](https://unsplash.com/photos/1Uw-a7Os5rk) · [vYlmRFIsCIk](https://unsplash.com/photos/vYlmRFIsCIk) · [kE6Luqa4bBQ](https://unsplash.com/photos/kE6Luqa4bBQ) · [So4OCymi_c4](https://unsplash.com/photos/So4OCymi_c4) · [mqlKz6qnafk](https://unsplash.com/photos/mqlKz6qnafk) |
-| 평형별 패키지 | [khtBWc3U57Q](https://unsplash.com/photos/khtBWc3U57Q) · [qBlGjl1Taq0](https://unsplash.com/photos/qBlGjl1Taq0) · [KyWwFZkcaUU](https://unsplash.com/photos/KyWwFZkcaUU) |
-| 상담 배너 | [bf-PEKzhBSA](https://unsplash.com/photos/bf-PEKzhBSA) |
-
-</details>
