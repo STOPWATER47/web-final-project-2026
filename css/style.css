@@ -1,0 +1,263 @@
+/* =========================================================
+   결담 인테리어 (GYEOLDAM Interior) - 공통 스타일
+   index.html, contact.html 두 페이지가 함께 사용
+   ---------------------------------------------------------
+   1. reset (기본 스타일 초기화)
+   2. 색상 변수 (라이트, 다크모드)
+   3. 공통 요소 (inner, 제목, 버튼)
+   4. 헤더, GNB
+   5. 메인 - 히어로
+   6. 메인 - 브랜드 소개
+   7. 메인 - 시공 사례 (Swiper)
+   8. 메인 - 평형별 패키지
+   9. 메인 - 진행 과정
+   10. 메인 - 상담 배너
+   11. 문의하기 페이지 (폼)
+   12. 모달
+   13. 푸터
+   14. 반응형 - 태블릿 (1439px 이하)
+   15. 반응형 - 모바일 (767px 이하)
+   ========================================================= */
+
+
+/* ---------- 1. reset (기본 스타일 초기화) ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+
+/* ---------- 2. 색상 변수 ---------- */
+/* 라이트 모드 (기본) */
+:root {
+  --bg: #f3eee7;          /* 페이지 배경 */
+  --card: #fbf8f4;        /* 카드, 폼 배경 */
+  --text: #2b2420;        /* 기본 글자 */
+  --sub: #6f655c;         /* 보조 글자 */
+  --line: #ddd3c7;        /* 테두리, 구분선 */
+  --point: #6b4a35;       /* 포인트 색 (월넛) */
+  --olive: #5f5e3a;       /* 포인트 색 (올리브) */
+  --error: #c0392b;       /* 에러 */
+}
+
+/* 다크 모드 : body 에 dark-mode 클래스가 붙으면 같은 변수의 값만 바꿔서 덮어쓰기 */
+body.dark-mode {
+  --bg: #1c1916;
+  --card: #2a2521;
+  --text: #ede6dc;
+  --sub: #b5aa9d;
+  --line: #3d3630;
+  --point: #c99b74;
+  --olive: #aaa87b;
+  --error: #ff7b6b;
+}
+
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+  background: var(--bg);
+  color: var(--text);
+  /* 다크모드로 바뀔 때 색이 부드럽게 전환되도록 */
+  transition: background 0.3s, color 0.3s;
+}
+
+
+/* ---------- 3. 공통 요소 ---------- */
+/* 내용 영역 가운데 정렬 + 최대 너비 */
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* 섹션 위 작은 영문 라벨 */
+.section-label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--point);
+}
+
+/* 섹션 제목 */
+.section-title {
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+/* 둥근 공통 버튼 */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  background: var(--point);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+
+/* ---------- 4. 헤더, GNB ---------- */
+.header {
+  /* 스크롤해도 화면 위에 붙어 있도록 */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1280px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.gnb-list {
+  display: flex;
+  gap: 40px;
+}
+
+.gnb-list a {
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.gnb-list a:hover {
+  color: var(--point);
+}
+
+.header-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 다크모드 토글 버튼 */
+.theme-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.theme-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* 햄버거 버튼 : PC, 태블릿에서는 숨기고 모바일에서만 보이게 (15번 참고) */
+.menu-btn {
+  display: none;
+  font-size: 24px;
+  line-height: 1;
+}
+
+
+/* ---------- 5. 메인 - 히어로 ---------- */
+.hero {
+  padding: 80px 40px 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 큰 브랜드명 : z-index 1 → 소파보다 뒤 */
+.hero-title {
+  position: relative;
+  z-index: 1;
+  font-size: 220px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -8px;
+}
+
+/* 배경을 지운 소파 : z-index 2 → 글자보다 앞,
+   위쪽 margin 을 음수로 줘서 글자 아랫부분을 덮도록 끌어올림 */
+.hero-sofa {
+  position: relative;
+  z-index: 2;
+  width: 900px;
+  margin: -120px auto 0;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  max-width: 1200px;
+  margin: 32px auto 0;
+  text-align: left;
+}
+
+.hero-copy {
+  font-size: 18px;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-tags li {
+  padding: 6px 16px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* 마지막 태그만 채운 모양 */
+.hero-tags .is-dark {
+  background: var(--text);
+  color: var(--bg);
+}
