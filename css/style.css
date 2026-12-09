@@ -261,3 +261,292 @@ body {
   background: var(--text);
   color: var(--bg);
 }
+
+/* ---------- 6. 메인 - 브랜드 소개 ---------- */
+.about {
+  padding: 120px 0;
+}
+
+/* 왼쪽 제목, 오른쪽 내용, 2칸 그리드 */
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+.about-text {
+  font-size: 28px;
+  line-height: 1.6;
+}
+
+/* 강조 단어는 기울이지 않고 포인트 색으로 */
+.about-text em {
+  font-style: normal;
+  color: var(--point);
+}
+
+/* 숫자 4칸 */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.about-stats li {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.about-stats strong {
+  display: block;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.about-stats span {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.about-img {
+  width: 100%;
+  height: 520px;
+  margin-top: 80px;
+  border-radius: 32px;
+  object-fit: cover;
+}
+
+
+/* ---------- 7. 메인 - 시공 사례 (Swiper) ---------- */
+.works {
+  padding: 120px 0;
+  background: var(--card);
+  transition: background 0.3s;
+}
+
+.works-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.works-guide {
+  color: var(--sub);
+}
+
+/* 슬라이드 아래 점(pagination)이 들어갈 공간 */
+.works-swiper {
+  padding-bottom: 48px;
+}
+
+/* 카드 = 버튼. 사진 + 아래 글자 */
+.work-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.work-card img {
+  width: 100%;
+  height: 420px;
+  border-radius: 24px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* 마우스를 올리면 사진이 살짝 커짐 */
+.work-card:hover img {
+  transform: scale(1.03);
+}
+
+.work-info {
+  display: block;
+  padding: 16px 4px 0;
+}
+
+.work-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.work-meta {
+  display: block;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+/* 설명 글은 카드에서는 숨기고, 모달에서만 보여 줌 */
+.work-desc {
+  display: none;
+}
+
+/* Swiper 점, 화살표 색을 브랜드 색으로 */
+.works-swiper .swiper-pagination-bullet-active {
+  background: var(--point);
+}
+
+.works-swiper .swiper-button-prev,
+.works-swiper .swiper-button-next {
+  top: 210px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.works-swiper .swiper-button-prev::after,
+.works-swiper .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+/* ---------- 8. 메인 - 평형별 패키지 ---------- */
+.package {
+  padding: 120px 0;
+}
+
+.package-head {
+  margin-bottom: 40px;
+}
+
+.package-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* 세로로 긴 둥근 카드 : 사진 위에 글자를 겹쳐 올림 */
+.package-card {
+  position: relative;
+  height: 560px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.package-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.package-card:hover img {
+  transform: scale(1.05);
+}
+
+/* 사진 아래쪽을 어둡게 해서 흰 글자가 잘 읽히도록 */
+.package-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 120px 28px 28px;
+  background: linear-gradient(transparent, rgba(20, 16, 13, 0.8));
+  color: #fff;
+}
+
+.package-num {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.package-text h3 {
+  margin: 4px 0;
+  font-size: 26px;
+}
+
+.package-text p {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.package-text strong {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 16px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ---------- 9. 메인 - 진행 과정 ---------- */
+.process {
+  padding: 120px 0;
+  border-top: 1px solid var(--line);
+}
+
+.process-head {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+/* 4단계를 가로로 나열 */
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.process-list li {
+  padding-top: 24px;
+  border-top: 2px solid var(--text);
+}
+
+.process-num {
+  font-size: 56px;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--point);
+}
+
+.process-list h3 {
+  margin: 16px 0 8px;
+  font-size: 22px;
+}
+
+.process-list p {
+  color: var(--sub);
+}
+
+
+/* ---------- 10. 메인 - 상담 배너 ---------- */
+.banner {
+  /* 사진 위에 어두운 색을 한 겹 덮어 글자가 잘 보이게 */
+  background:
+    linear-gradient(rgba(20, 16, 13, 0.55), rgba(20, 16, 13, 0.55)),
+    url("../images/banner.jpg") center / cover no-repeat;
+  color: #fff;
+  text-align: center;
+}
+
+.banner-inner {
+  padding: 140px 40px;
+}
+
+.banner h2 {
+  font-size: 48px;
+}
+
+.banner p {
+  margin: 12px 0 32px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+/* 배너 안 버튼은 어두운 배경 위라서 항상 밝은 색 */
+.banner .btn {
+  background: #f3eee7;
+  color: #2b2420;
+}
+
+.banner .btn:hover {
+  background: #fff;
+}
