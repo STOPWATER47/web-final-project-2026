@@ -552,6 +552,7 @@ body {
   background: #fff;
 }
 
+
 /* ---------- 11. 문의하기 페이지 (폼) ---------- */
 .contact {
   padding: 100px 0 120px;
@@ -767,4 +768,261 @@ body {
 
 .copyright {
   margin-top: 4px;
+}
+
+
+/* =========================================================
+   14. 반응형 - 태블릿 (768px ~ 1439px)
+   PC 기준으로 작성한 값 중 바뀌는 것만 덮어쓰기
+   ========================================================= */
+@media (max-width: 1439px) {
+
+  .section-title {
+    font-size: 34px;
+  }
+
+  .gnb-list {
+    gap: 28px;
+  }
+
+  /* 히어로 : 글자와 소파를 함께 줄이고, 겹치는 정도도 같이 줄임 */
+  .hero-title {
+    font-size: 150px;
+    letter-spacing: -5px;
+  }
+
+  .hero-sofa {
+    width: 640px;
+    margin-top: -80px;
+  }
+
+  .about-text {
+    font-size: 24px;
+  }
+
+  .about-stats strong {
+    font-size: 40px;
+  }
+
+  .about-img {
+    height: 420px;
+  }
+
+  /* 패키지 카드 높이만 줄임 (3칸 유지) */
+  .package-card {
+    height: 460px;
+  }
+
+  /* 진행 과정 : 4칸 → 2칸 */
+  .process-list {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
+
+  .contact-inner {
+    gap: 48px;
+  }
+
+  .contact-form {
+    padding: 36px;
+  }
+}
+
+
+/* =========================================================
+   15. 반응형 - 모바일 (767px 이하)
+   태블릿 값 위에 다시 덮어쓰기
+   ========================================================= */
+@media (max-width: 767px) {
+
+  .inner,
+  .header-inner {
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  /* ----- GNB → 햄버거 메뉴 ----- */
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 64px;
+  }
+
+  /* 햄버거 버튼 보이기 */
+  .menu-btn {
+    display: block;
+  }
+
+  /* 메뉴는 숨기고, 한 줄을 모두 차지하도록 순서를 맨 뒤로 */
+  .gnb {
+    display: none;
+    order: 3;
+    width: 100%;
+  }
+
+  /* 햄버거 버튼을 눌러 open 클래스가 붙으면 메뉴 표시 */
+  .gnb.open {
+    display: block;
+  }
+
+  /* 가로 메뉴 → 세로 메뉴 */
+  .gnb-list {
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+
+  .gnb-list a {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ----- 히어로 ----- */
+  .hero {
+    padding: 56px 20px 40px;
+  }
+
+  .hero-title {
+    font-size: 56px;
+    letter-spacing: -2px;
+  }
+
+  .hero-sofa {
+    width: 100%;
+    margin-top: -18px;
+  }
+
+  /* 문구와 태그를 세로로 쌓기 */
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero-copy {
+    font-size: 16px;
+  }
+
+  .hero-tags {
+    flex-wrap: wrap;
+  }
+
+  /* ----- 브랜드 소개 : 2칸 → 1칸 ----- */
+  .about,
+  .works,
+  .package,
+  .process {
+    padding: 80px 0;
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-text {
+    font-size: 20px;
+  }
+
+  /* 숫자 4칸 → 2칸 */
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 40px;
+  }
+
+  .about-stats strong {
+    font-size: 32px;
+  }
+
+  .about-img {
+    height: 260px;
+    margin-top: 48px;
+    border-radius: 20px;
+  }
+
+  /* ----- 시공 사례 ----- */
+  .works-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .work-card img {
+    height: 300px;
+  }
+
+  /* 모바일은 손가락으로 넘기므로 화살표 숨김 */
+  .works-swiper .swiper-button-prev,
+  .works-swiper .swiper-button-next {
+    display: none;
+  }
+
+  /* ----- 패키지 : 3칸 → 1칸 ----- */
+  .package-list {
+    grid-template-columns: 1fr;
+  }
+
+  .package-card {
+    height: 380px;
+    border-radius: 24px;
+  }
+
+  /* ----- 진행 과정 : 2칸 → 1칸 ----- */
+  .process-list {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .process-num {
+    font-size: 44px;
+  }
+
+  /* ----- 상담 배너 ----- */
+  .banner-inner {
+    padding: 96px 20px;
+  }
+
+  .banner h2 {
+    font-size: 30px;
+  }
+
+  /* ----- 문의하기 : 2칸 → 1칸 ----- */
+  .contact {
+    padding: 56px 0 80px;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-form {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+
+  /* 평형, 희망일도 한 줄에 1칸 */
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* ----- 모달 ----- */
+  .modal-box {
+    padding: 40px 24px 28px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+  }
+
+  /* ----- 푸터 : 3칸 → 1칸 ----- */
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
 }
