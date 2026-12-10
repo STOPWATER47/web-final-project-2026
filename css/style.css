@@ -262,6 +262,7 @@ body {
   color: var(--bg);
 }
 
+
 /* ---------- 6. 메인 - 브랜드 소개 ---------- */
 .about {
   padding: 120px 0;
@@ -549,4 +550,221 @@ body {
 
 .banner .btn:hover {
   background: #fff;
+}
+
+/* ---------- 11. 문의하기 페이지 (폼) ---------- */
+.contact {
+  padding: 100px 0 120px;
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+}
+
+.contact-text {
+  margin: 24px 0 40px;
+  font-size: 18px;
+  color: var(--sub);
+}
+
+.contact-info li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-info strong {
+  display: inline-block;
+  width: 88px;
+}
+
+.contact-form {
+  padding: 48px;
+  border-radius: 32px;
+  background: var(--card);
+  transition: background 0.3s;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.required {
+  color: var(--error);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field input,
+.field select {
+  height: 54px;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/* 입력창에 커서가 놓이면 테두리 색 변경 */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--point);
+}
+
+/* 평형, 상담 희망일은 한 줄에 2칸 */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* 에러 메시지 : 평소에는 숨김 */
+.error-msg {
+  display: none;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+/* 검증 실패 → JS 가 .field 에 error 클래스를 붙이면 빨간 테두리 + 메시지 표시 */
+.field.error input,
+.field.error input:focus {
+  border-color: var(--error);
+}
+
+.field.error .error-msg {
+  display: block;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+
+/* ---------- 12. 모달 ---------- */
+/* 딤드 : 화면 전체를 덮는 어두운 배경, 평소에는 숨김 */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* open 클래스가 붙으면 flex 로 보이면서 박스를 가운데 정렬 */
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 40px 40px;
+  border-radius: 24px;
+  background: var(--bg);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 20px;
+}
+
+.modal-title {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.modal-meta {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.modal-desc {
+  margin: 20px 0 32px;
+}
+
+
+/* ---------- 13. 푸터 ---------- */
+.footer {
+  padding: 64px 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+/* 브랜드 소개 · 고객센터 · 바로가기 3칸 (브랜드 칸을 넓게) */
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-brand p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.footer-title {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.footer-col p,
+.footer-menu a {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--sub);
+}
+
+/* 전화번호만 크게 */
+.footer-col .footer-tel {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.footer-menu a {
+  transition: color 0.2s;
+}
+
+.footer-menu a:hover {
+  color: var(--point);
+}
+
+/* 회사 정보 · 저작권 */
+.footer-bottom {
+  padding-top: 24px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.copyright {
+  margin-top: 4px;
 }
