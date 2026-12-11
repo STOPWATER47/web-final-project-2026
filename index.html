@@ -6,17 +6,18 @@
   <meta name="description" content="결담 인테리어 - 나무의 결처럼, 사는 사람의 결을 담는 아파트 인테리어 디자인 스튜디오">
   <title>결담 인테리어 | GYEOLDAM Interior</title>
 
-  <!-- 폰트 : Pretendard -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <!-- 폰트 : Pretendard
+       CDN 파일은 integrity 값(파일 지문)을 같이 적어서, 파일이 바뀌어 있으면 브라우저가 실행하지 않게 함 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
   <!-- 라이브러리 CSS : Swiper(슬라이더), AOS(스크롤 애니메이션) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
   <!-- 직접 작성한 CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ===== 헤더 (두 페이지 공통) ===== -->
+  <!-- 헤더 (두 페이지 같음) -->
   <header class="header">
     <div class="header-inner">
       <!-- 로고 : 누르면 메인 페이지로 이동 -->
@@ -43,7 +44,7 @@
 
   <main>
 
-    <!-- ===== 섹션 1. 히어로 : 큰 브랜드명 글자 앞에 소파를 겹쳐 배치 ===== -->
+    <!-- 1. 히어로 : 큰 글자 앞에 소파 사진을 겹쳐 놓음 -->
     <section class="hero">
       <h1 class="hero-title">GYEOLDAM</h1>
       <img class="hero-sofa" src="images/hero-sofa.png" alt="월넛 톤의 갈색 가죽 3인용 소파">
@@ -53,12 +54,12 @@
           <li>living</li>
           <li>walnut</li>
           <li>warm</li>
-          <li class="is-dark">interior</li>
+          <li class="tag-fill">interior</li>
         </ul>
       </div>
     </section>
 
-    <!-- ===== 섹션 2. 브랜드 소개 : 왼쪽 제목, 오른쪽 문장 + 숫자 4칸 ===== -->
+    <!-- 2. 브랜드 소개 -->
     <section class="about" id="about">
       <div class="inner about-inner">
         <div class="about-head" data-aos="fade-up">
@@ -84,8 +85,8 @@
               <span>함께 만든 집</span>
             </li>
             <li>
-              <strong>4.9</strong>
-              <span>고객 만족도</span>
+              <strong>6주</strong>
+              <span>평균 공사 기간</span>
             </li>
             <li>
               <strong>12</strong>
@@ -100,7 +101,7 @@
       </div>
     </section>
 
-    <!-- ===== 섹션 3. 시공 사례 : Swiper 슬라이더 + 카드 클릭 시 상세 모달 ===== -->
+    <!-- 3. 시공 사례 : Swiper 슬라이더, 카드를 누르면 상세 모달 -->
     <section class="works" id="works">
       <div class="inner">
         <div class="works-head" data-aos="fade-up">
@@ -116,7 +117,7 @@
           <div class="swiper-wrapper">
 
             <div class="swiper-slide">
-              <!-- 카드 하나 = 버튼 하나. 안의 글자를 모달로 옮겨서 보여 줌 -->
+              <!-- 카드 전체를 button 으로 만들어서 누를 수 있게 함. 안의 글자를 모달로 옮겨 보여 줌 -->
               <button type="button" class="work-card">
                 <img src="images/work-1.jpg" alt="월넛 수납장과 테라조 아일랜드가 있는 넓은 주방">
                 <span class="work-info">
@@ -191,7 +192,7 @@
       </div>
     </section>
 
-    <!-- ===== 섹션 4. 평형별 패키지 : 세로로 긴 둥근 카드 3개 ===== -->
+    <!-- 4. 평형별 패키지 -->
     <section class="package" id="package">
       <div class="inner">
         <div class="package-head" data-aos="fade-up">
@@ -231,7 +232,7 @@
       </div>
     </section>
 
-    <!-- ===== 섹션 5. 진행 과정 : 번호가 있는 4단계 ===== -->
+    <!-- 5. 진행 과정 (순서가 있어서 ol 사용) -->
     <section class="process">
       <div class="inner">
         <div class="process-head" data-aos="fade-up">
@@ -264,7 +265,7 @@
       </div>
     </section>
 
-    <!-- ===== 섹션 6. 상담 배너 : 사진 배경 위 문구 + 문의하기 버튼 ===== -->
+    <!-- 6. 상담 배너 -->
     <section class="banner">
       <div class="banner-inner" data-aos="fade-up">
         <h2>우리 집의 결을 찾아보세요</h2>
@@ -275,11 +276,11 @@
 
   </main>
 
-  <!-- ===== 푸터 (두 페이지 공통) ===== -->
+  <!-- 푸터 (두 페이지 같음) -->
   <footer class="footer">
     <div class="inner">
 
-      <!-- 위쪽 : 브랜드 소개 / 고객센터 / 바로가기 3칸 -->
+      <!-- 위쪽 3칸 : 브랜드 소개, 고객센터, 바로가기 -->
       <div class="footer-top">
         <div class="footer-brand">
           <a class="logo" href="index.html">GYEOLDAM</a>
@@ -289,8 +290,7 @@
         <div class="footer-col">
           <h2 class="footer-title">고객센터</h2>
           <p class="footer-tel">064-000-0000</p>
-          <p>평일 10:00 - 18:00</p>
-          <p>주말 및 공휴일 휴무</p>
+          <p>평일 10:00 - 18:00<br>주말 및 공휴일 휴무</p>
         </div>
 
         <div class="footer-col">
@@ -304,7 +304,7 @@
         </div>
       </div>
 
-      <!-- 아래쪽 : 회사 정보 · 저작권 (가상 브랜드라 번호는 0으로 표시) -->
+      <!-- 아래쪽 : 회사 정보, 저작권 (가상 브랜드라 번호는 0으로 채움) -->
       <div class="footer-bottom">
         <p>결담 인테리어 | 대표 김결담 | 사업자등록번호 000-00-00000 | 제주특별자치도 제주시 결담로 12 (가상 주소) | hello@gyeoldam.example</p>
         <p class="copyright">&copy; 2026 GYEOLDAM Interior. All rights reserved. Photos from Unsplash.</p>
@@ -313,7 +313,7 @@
     </div>
   </footer>
 
-  <!-- ===== 시공 사례 상세 모달 : 평소에는 숨김, open 클래스가 붙으면 표시 ===== -->
+  <!-- 시공 사례 상세 모달 : 평소엔 숨어 있다가 open 클래스가 붙으면 보임 -->
   <div class="modal work-modal">
     <div class="modal-box">
       <button type="button" class="modal-close" aria-label="닫기">✕</button>
@@ -326,8 +326,8 @@
   </div>
 
   <!-- 라이브러리 JS -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
   <!-- 직접 작성한 JS -->
   <script src="js/common.js"></script>
   <script src="js/main.js"></script>

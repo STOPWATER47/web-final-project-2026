@@ -6,16 +6,17 @@
   <meta name="description" content="결담 인테리어 상담 신청 - 이름과 연락처를 남겨 주시면 담당 디자이너가 연락드립니다">
   <title>상담 신청 | 결담 인테리어</title>
 
-  <!-- 폰트 : Pretendard -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <!-- 폰트 : Pretendard
+       CDN 파일은 integrity 값(파일 지문)을 같이 적어서, 파일이 바뀌어 있으면 브라우저가 실행하지 않게 함 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
   <!-- 라이브러리 CSS : Flatpickr(날짜 선택) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" integrity="sha384-RkASv+6KfBMW9eknReJIJ6b3UnjKOKC5bOUaNgIY778NFbQ8MtWq9Lr/khUgqtTt" crossorigin="anonymous">
   <!-- 직접 작성한 CSS -->
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ===== 헤더 (두 페이지 공통) ===== -->
+  <!-- 헤더 (두 페이지 같음) -->
   <header class="header">
     <div class="header-inner">
       <!-- 로고 : 누르면 메인 페이지로 이동 -->
@@ -41,7 +42,7 @@
   </header>
 
   <main>
-    <!-- ===== 문의하기 : 왼쪽 안내, 오른쪽 입력 폼 ===== -->
+    <!-- 문의하기 : 왼쪽 안내, 오른쪽 입력 폼 -->
     <section class="contact">
       <div class="inner contact-inner">
 
@@ -59,10 +60,11 @@
           </ul>
         </div>
 
-        <!-- 입력 폼 : 실제 전송은 하지 않고, 검증을 통과하면 성공 모달을 띄움 -->
+        <!-- 입력 폼 : 실제로 보내지는 않고, 검사를 통과하면 완료 모달만 띄움
+             버튼이 type="button" 이라서 엔터를 쳐도 폼이 제출되지 않음 (입력값이 주소창에 남지 않게) -->
         <form class="contact-form" novalidate>
 
-          <!-- 필드 하나 = label + 입력창 + 에러 메시지 -->
+          <!-- .field 하나에 label, 입력창, 에러 메시지를 묶음 -->
           <div class="field name-field">
             <label for="user-name">이름 <span class="required">*</span></label>
             <input type="text" id="user-name" placeholder="홍길동">
@@ -105,17 +107,18 @@
           </div>
 
           <button type="button" class="btn submit-btn">상담 신청하기</button>
+          <p class="form-notice">입력한 정보는 상담 연락에만 쓰입니다. 이 사이트는 과제용 가상 사이트라 실제로 전송되거나 저장되지 않습니다.</p>
         </form>
 
       </div>
     </section>
   </main>
 
-  <!-- ===== 푸터 (두 페이지 공통) ===== -->
+  <!-- 푸터 (두 페이지 같음) -->
   <footer class="footer">
     <div class="inner">
 
-      <!-- 위쪽 : 브랜드 소개 / 고객센터 / 바로가기 3칸 -->
+      <!-- 위쪽 3칸 : 브랜드 소개, 고객센터, 바로가기 -->
       <div class="footer-top">
         <div class="footer-brand">
           <a class="logo" href="index.html">GYEOLDAM</a>
@@ -125,8 +128,7 @@
         <div class="footer-col">
           <h2 class="footer-title">고객센터</h2>
           <p class="footer-tel">064-000-0000</p>
-          <p>평일 10:00 - 18:00</p>
-          <p>주말 및 공휴일 휴무</p>
+          <p>평일 10:00 - 18:00<br>주말 및 공휴일 휴무</p>
         </div>
 
         <div class="footer-col">
@@ -140,7 +142,7 @@
         </div>
       </div>
 
-      <!-- 아래쪽 : 회사 정보 · 저작권 (가상 브랜드라 번호는 0으로 표시) -->
+      <!-- 아래쪽 : 회사 정보, 저작권 (가상 브랜드라 번호는 0으로 채움) -->
       <div class="footer-bottom">
         <p>결담 인테리어 | 대표 김결담 | 사업자등록번호 000-00-00000 | 제주특별자치도 제주시 결담로 12 (가상 주소) | hello@gyeoldam.example</p>
         <p class="copyright">&copy; 2026 GYEOLDAM Interior. All rights reserved. Photos from Unsplash.</p>
@@ -149,7 +151,7 @@
     </div>
   </footer>
 
-  <!-- ===== 신청 완료 모달 : 폼 검증을 통과하면 open 클래스로 표시 ===== -->
+  <!-- 신청 완료 모달 : 검사를 통과하면 open 클래스가 붙어서 보임 -->
   <div class="modal success-modal">
     <div class="modal-box">
       <button type="button" class="modal-close" aria-label="닫기">✕</button>
@@ -161,8 +163,8 @@
   </div>
 
   <!-- 라이브러리 JS -->
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ko.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js" integrity="sha384-5JqMv4L/Xa0hfvtF06qboNdhvuYXUku9ZrhZh3bSk8VXF0A/RuSLHpLsSV9Zqhl6" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/ko.js" integrity="sha384-GyzlITcjwPgjvsKMq6Pws/ETSXr/1Za1ieVBHZnkws6Pkyn7rc13MTLI8gFJvjuY" crossorigin="anonymous"></script>
   <!-- 직접 작성한 JS -->
   <script src="js/common.js"></script>
   <script src="js/contact.js"></script>
