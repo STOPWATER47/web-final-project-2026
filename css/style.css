@@ -66,7 +66,6 @@ button {
   --sub: #6f655c;         /* 보조 글자 */
   --line: #ddd3c7;        /* 테두리, 구분선 */
   --point: #6b4a35;       /* 포인트 색 (월넛) */
-  --olive: #5f5e3a;       /* 포인트 색 (올리브) */
   --error: #c0392b;       /* 에러 */
 }
 
@@ -78,7 +77,6 @@ body.dark-mode {
   --sub: #b5aa9d;
   --line: #3d3630;
   --point: #c99b74;
-  --olive: #aaa87b;
   --error: #ff7b6b;
 }
 
@@ -120,7 +118,7 @@ body {
 .btn {
   display: inline-block;
   padding: 14px 32px;
-  border-radius: 999px;
+  border-radius: 50px;
   background: var(--text);
   color: var(--bg);
   font-weight: 600;
@@ -187,7 +185,7 @@ body {
 .theme-btn {
   padding: 6px 16px;
   border: 1px solid var(--text);
-  border-radius: 999px;
+  border-radius: 50px;
   font-size: 14px;
   transition: background 0.2s, color 0.2s;
 }
@@ -212,7 +210,7 @@ body {
   overflow: hidden;
 }
 
-/* 큰 브랜드명 : z-index 1 → 소파보다 뒤 */
+/* 큰 브랜드명 : z-index 1 이라서 소파보다 뒤에 깔림 */
 .hero-title {
   position: relative;
   z-index: 1;
@@ -222,7 +220,7 @@ body {
   letter-spacing: -8px;
 }
 
-/* 배경을 지운 소파 : z-index 2 → 글자보다 앞,
+/* 배경을 지운 소파 : z-index 2 라서 글자보다 앞에 옴,
    위쪽 margin 을 음수로 줘서 글자 아랫부분을 덮도록 끌어올림 */
 .hero-sofa {
   position: relative;
@@ -252,12 +250,12 @@ body {
 .hero-tags li {
   padding: 6px 16px;
   border: 1px solid var(--text);
-  border-radius: 999px;
+  border-radius: 50px;
   font-size: 14px;
 }
 
-/* 마지막 태그만 채운 모양 */
-.hero-tags .is-dark {
+/* 마지막 태그만 색을 채움 */
+.hero-tags .tag-fill {
   background: var(--text);
   color: var(--bg);
 }
@@ -472,7 +470,7 @@ body {
   margin-top: 16px;
   padding: 6px 16px;
   border: 1px solid #fff;
-  border-radius: 999px;
+  border-radius: 50px;
   font-size: 14px;
   font-weight: 600;
 }
@@ -521,9 +519,11 @@ body {
 /* ---------- 10. 메인 - 상담 배너 ---------- */
 .banner {
   /* 사진 위에 어두운 색을 한 겹 덮어 글자가 잘 보이게 */
-  background:
+  background-image:
     linear-gradient(rgba(20, 16, 13, 0.55), rgba(20, 16, 13, 0.55)),
-    url("../images/banner.jpg") center / cover no-repeat;
+    url("../images/banner.jpg");
+  background-size: cover;
+  background-position: center;
   color: #fff;
   text-align: center;
 }
@@ -645,7 +645,7 @@ body {
   color: var(--error);
 }
 
-/* 검증 실패 → JS 가 .field 에 error 클래스를 붙이면 빨간 테두리 + 메시지 표시 */
+/* 검사에서 틀리면 JS 가 .field 에 error 클래스를 붙임 : 빨간 테두리 + 메시지 표시 */
 .field.error input,
 .field.error input:focus {
   border-color: var(--error);
@@ -660,13 +660,24 @@ body {
   margin-top: 8px;
 }
 
+/* 버튼 아래 개인정보 안내 문구 */
+.form-notice {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--sub);
+  text-align: center;
+}
+
 
 /* ---------- 12. 모달 ---------- */
 /* 딤드 : 화면 전체를 덮는 어두운 배경, 평소에는 숨김 */
 .modal {
   display: none;
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 100;
   justify-content: center;
   align-items: center;
@@ -717,7 +728,7 @@ body {
   border-top: 1px solid var(--line);
 }
 
-/* 브랜드 소개 · 고객센터 · 바로가기 3칸 (브랜드 칸을 넓게) */
+/* 브랜드 소개, 고객센터, 바로가기 3칸 (브랜드 칸만 넓게) */
 .footer-top {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
@@ -759,7 +770,7 @@ body {
   color: var(--point);
 }
 
-/* 회사 정보 · 저작권 */
+/* 회사 정보, 저작권 */
 .footer-bottom {
   padding-top: 24px;
   font-size: 13px;
@@ -813,7 +824,7 @@ body {
     height: 460px;
   }
 
-  /* 진행 과정 : 4칸 → 2칸 */
+  /* 진행 과정 : 4칸에서 2칸으로 */
   .process-list {
     grid-template-columns: repeat(2, 1fr);
     row-gap: 40px;
@@ -844,7 +855,7 @@ body {
     font-size: 28px;
   }
 
-  /* ----- GNB → 햄버거 메뉴 ----- */
+  /* ----- GNB 를 햄버거 메뉴로 ----- */
   .header-inner {
     flex-wrap: wrap;
     height: auto;
@@ -868,7 +879,7 @@ body {
     display: block;
   }
 
-  /* 가로 메뉴 → 세로 메뉴 */
+  /* 가로 메뉴를 세로로 쌓기 */
   .gnb-list {
     flex-direction: column;
     gap: 0;
@@ -911,7 +922,7 @@ body {
     flex-wrap: wrap;
   }
 
-  /* ----- 브랜드 소개 : 2칸 → 1칸 ----- */
+  /* ----- 브랜드 소개 : 2칸에서 1칸으로 ----- */
   .about,
   .works,
   .package,
@@ -928,7 +939,7 @@ body {
     font-size: 20px;
   }
 
-  /* 숫자 4칸 → 2칸 */
+  /* 숫자 4칸에서 2칸으로 */
   .about-stats {
     grid-template-columns: repeat(2, 1fr);
     margin-top: 40px;
@@ -961,7 +972,7 @@ body {
     display: none;
   }
 
-  /* ----- 패키지 : 3칸 → 1칸 ----- */
+  /* ----- 패키지 : 3칸에서 1칸으로 ----- */
   .package-list {
     grid-template-columns: 1fr;
   }
@@ -971,7 +982,7 @@ body {
     border-radius: 24px;
   }
 
-  /* ----- 진행 과정 : 2칸 → 1칸 ----- */
+  /* ----- 진행 과정 : 2칸에서 1칸으로 ----- */
   .process-list {
     grid-template-columns: 1fr;
     row-gap: 32px;
@@ -990,7 +1001,7 @@ body {
     font-size: 30px;
   }
 
-  /* ----- 문의하기 : 2칸 → 1칸 ----- */
+  /* ----- 문의하기 : 2칸에서 1칸으로 ----- */
   .contact {
     padding: 56px 0 80px;
   }
@@ -1020,7 +1031,7 @@ body {
     font-size: 22px;
   }
 
-  /* ----- 푸터 : 3칸 → 1칸 ----- */
+  /* ----- 푸터 : 3칸에서 1칸으로 ----- */
   .footer-top {
     grid-template-columns: 1fr;
     gap: 28px;
