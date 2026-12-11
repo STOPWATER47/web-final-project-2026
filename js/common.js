@@ -1,47 +1,47 @@
 /* =========================================================
-   common.js - 두 페이지 공통 기능
-   1. 햄버거 메뉴 (모바일 GNB 열기, 닫기)
-   2. 다크모드 토글
+   common.js - 두 페이지에서 같이 쓰는 기능
+   1. 햄버거 메뉴 (모바일에서 GNB 열고 닫기)
+   2. 다크모드 켜고 끄기
    ========================================================= */
 
 
 /* ---------- 1. 햄버거 메뉴 ---------- */
-// 햄버거 버튼과 GNB 요소를 변수에 저장
-const menuBtn = document.querySelector('.menu-btn');
-const gnb = document.querySelector('.gnb');
+// ☰ 버튼이랑 GNB(nav)를 가져옴
+const burgerBtn = document.querySelector('.menu-btn');
+const gnbMenu = document.querySelector('.gnb');
 
-// 햄버거 버튼을 클릭하면 .gnb 에 open 클래스를 켜고 끔
-// (CSS 의 .gnb.open { display: block; } 으로 메뉴가 보임)
-menuBtn.addEventListener('click', function () {
-  gnb.classList.toggle('open');
+// ☰ 버튼을 누를 때마다 .gnb 에 open 클래스를 붙였다 뗐다 함
+// 모바일 CSS 에서 .gnb 는 숨겨져 있고, .gnb.open 일 때만 보이게 해 둠
+burgerBtn.addEventListener('click', function () {
+  gnbMenu.classList.toggle('open');
 
-  // 메뉴가 열려 있으면 버튼 글자를 ✕ 로, 닫혀 있으면 ☰ 로 바꿈
-  if (gnb.classList.contains('open')) {
-    menuBtn.textContent = '✕';
+  // 메뉴가 열렸으면 닫기 표시(✕), 닫혔으면 다시 ☰
+  if (gnbMenu.classList.contains('open')) {
+    burgerBtn.textContent = '✕';
   } else {
-    menuBtn.textContent = '☰';
+    burgerBtn.textContent = '☰';
   }
 });
 
 
-/* ---------- 2. 다크모드 토글 ---------- */
-// 다크모드 버튼과 body 요소를 변수에 저장
-const themeBtn = document.querySelector('.theme-btn');
-const body = document.querySelector('body');
+/* ---------- 2. 다크모드 ---------- */
+// 헤더의 다크모드 버튼과, 클래스를 붙일 body 를 가져옴
+const nightBtn = document.querySelector('.theme-btn');
+const pageBody = document.querySelector('body');
 
 // 다크모드를 켜고 끄는 함수
-function toggleDarkMode() {
-  // body 에 dark-mode 클래스가 없으면 추가, 있으면 제거
-  // → CSS 의 body.dark-mode 에서 색상 변수 값이 다크 색으로 바뀜
-  body.classList.toggle('dark-mode');
+function switchNightMode() {
+  // body 에 dark-mode 클래스가 없으면 붙이고, 있으면 뗌
+  // 클래스가 붙으면 style.css 의 body.dark-mode 에 적어 둔 어두운 색 변수가 적용됨
+  pageBody.classList.toggle('dark-mode');
 
-  // 현재 모드에 맞게 버튼 문구 변경
-  if (body.classList.contains('dark-mode')) {
-    themeBtn.textContent = '라이트모드';
+  // 지금 다크모드면 버튼에 '라이트모드', 아니면 '다크모드'라고 표시
+  if (pageBody.classList.contains('dark-mode')) {
+    nightBtn.textContent = '라이트모드';
   } else {
-    themeBtn.textContent = '다크모드';
+    nightBtn.textContent = '다크모드';
   }
 }
 
-// 다크모드 버튼을 클릭하면 toggleDarkMode 함수 실행
-themeBtn.addEventListener('click', toggleDarkMode);
+// 다크모드 버튼을 클릭하면 switchNightMode 실행
+nightBtn.addEventListener('click', switchNightMode);
