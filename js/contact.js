@@ -46,12 +46,12 @@ const phoneRule = /^0\d{1,2}-?\d{3,4}-?\d{4}$/;
 // 상담 신청하기 버튼을 누르면 검사 시작
 applyBtn.addEventListener('click', function () {
   // 일단 통과(true)로 시작하고, 하나라도 틀리면 false 로 바꿈
-  let allPass = true;
+  let isAllPass = true;
 
   // (1) 이름 : 비었거나 스페이스만 있으면 error 붙이고, 채웠으면 error 뗌
   if (textRule.test(custName.value) === false) {
     nameBox.classList.add('error');
-    allPass = false;
+    isAllPass = false;
   } else {
     nameBox.classList.remove('error');
   }
@@ -60,11 +60,11 @@ applyBtn.addEventListener('click', function () {
   if (custEmail.value === '') {
     emailWarn.textContent = '이메일을 입력해 주세요.';
     emailBox.classList.add('error');
-    allPass = false;
+    isAllPass = false;
   } else if (emailRule.test(custEmail.value) === false) {
     emailWarn.textContent = '이메일 형식이 올바르지 않습니다. (예: example@email.com)';
     emailBox.classList.add('error');
-    allPass = false;
+    isAllPass = false;
   } else {
     emailBox.classList.remove('error');
   }
@@ -73,17 +73,17 @@ applyBtn.addEventListener('click', function () {
   if (custPhone.value === '') {
     phoneWarn.textContent = '연락처를 입력해 주세요.';
     phoneBox.classList.add('error');
-    allPass = false;
+    isAllPass = false;
   } else if (phoneRule.test(custPhone.value) === false) {
     phoneWarn.textContent = '연락처 형식이 올바르지 않습니다. (예: 010-1234-5678)';
     phoneBox.classList.add('error');
-    allPass = false;
+    isAllPass = false;
   } else {
     phoneBox.classList.remove('error');
   }
 
   // 세 칸 다 통과했을 때만 완료 모달을 띄움 (실제로 어딘가에 보내지는 않음)
-  if (allPass) {
+  if (isAllPass) {
     doneModal.classList.add('open');
   }
 });
