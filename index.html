@@ -28,6 +28,9 @@
 </head>
 <body>
 
+  <!-- 키보드로 이동할 때 메뉴를 건너뛰고 바로 본문으로 가는 링크 (평소엔 숨어 있다가 Tab 키로 초점이 오면 보임) -->
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
   <!-- 헤더 (두 페이지 같음) -->
   <header class="header">
     <div class="header-inner">
@@ -53,12 +56,12 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
     <!-- 1. 히어로 : 큰 글자 앞에 소파 사진을 겹쳐 놓음 -->
     <section class="hero">
       <h1 class="hero-title">GYEOLDAM</h1>
-      <img class="hero-sofa" src="images/hero-sofa.png" alt="월넛 톤의 갈색 가죽 3인용 소파">
+      <img class="hero-sofa" src="images/hero-sofa.webp" alt="월넛 톤의 갈색 가죽 3인용 소파" width="1400" height="611">
       <div class="hero-bottom">
         <p class="hero-copy">나무의 결처럼,<br>사는 사람의 결을 담는 집</p>
         <ul class="hero-tags">
@@ -108,7 +111,7 @@
       </div>
 
       <div class="inner">
-        <img class="about-img" src="images/about.jpg" alt="올리브색 소파와 월넛 수납장이 있는 밝은 거실" data-aos="fade-up">
+        <img class="about-img" src="images/about.jpg" alt="올리브색 소파와 월넛 수납장이 있는 밝은 거실" width="1800" height="1125" loading="lazy" data-aos="fade-up">
       </div>
     </section>
 
@@ -130,7 +133,7 @@
             <div class="swiper-slide">
               <!-- 카드 전체를 button 으로 만들어서 누를 수 있게 함. 안의 글자를 모달로 옮겨 보여 줌 -->
               <button type="button" class="work-card">
-                <img src="images/work-1.jpg" alt="월넛 수납장과 테라조 아일랜드가 있는 넓은 주방">
+                <img src="images/work-1.jpg" width="1000" height="1250" loading="lazy" alt="월넛 수납장과 테라조 아일랜드가 있는 넓은 주방">
                 <span class="work-info">
                   <span class="work-title">월넛 오픈 키친</span>
                   <span class="work-meta">제주시 노형동 · 34평 · 공사 6주</span>
@@ -141,7 +144,7 @@
 
             <div class="swiper-slide">
               <button type="button" class="work-card">
-                <img src="images/work-2.jpg" alt="원목 식탁과 검은 의자가 놓인 다이닝 공간">
+                <img src="images/work-2.jpg" width="1000" height="1250" loading="lazy" alt="원목 식탁과 검은 의자가 놓인 다이닝 공간">
                 <span class="work-info">
                   <span class="work-title">따뜻한 다이닝 룸</span>
                   <span class="work-meta">제주시 아라동 · 32평 · 공사 5주</span>
@@ -152,7 +155,7 @@
 
             <div class="swiper-slide">
               <button type="button" class="work-card">
-                <img src="images/work-3.jpg" alt="책상 두 개와 의자가 나란히 놓인 홈 오피스">
+                <img src="images/work-3.jpg" width="1000" height="1250" loading="lazy" alt="책상 두 개와 의자가 나란히 놓인 홈 오피스">
                 <span class="work-info">
                   <span class="work-title">둘이 쓰는 홈 오피스</span>
                   <span class="work-meta">제주시 도남동 · 27평 · 공사 3주</span>
@@ -163,7 +166,7 @@
 
             <div class="swiper-slide">
               <button type="button" class="work-card">
-                <img src="images/work-4.jpg" alt="주방과 거실이 하나로 이어진 오픈형 공간">
+                <img src="images/work-4.jpg" width="1000" height="1250" loading="lazy" alt="주방과 거실이 하나로 이어진 오픈형 공간">
                 <span class="work-info">
                   <span class="work-title">하나로 이어진 LDK</span>
                   <span class="work-meta">제주시 연동 · 41평 · 공사 7주</span>
@@ -174,7 +177,7 @@
 
             <div class="swiper-slide">
               <button type="button" class="work-card">
-                <img src="images/work-5.jpg" alt="흰색 상부장과 나무 하부장이 있는 주방">
+                <img src="images/work-5.jpg" width="1000" height="1250" loading="lazy" alt="흰색 상부장과 나무 하부장이 있는 주방">
                 <span class="work-info">
                   <span class="work-title">화이트 우드 키친</span>
                   <span class="work-meta">제주시 이도동 · 25평 · 공사 4주</span>
@@ -185,7 +188,7 @@
 
             <div class="swiper-slide">
               <button type="button" class="work-card">
-                <img src="images/work-6.jpg" alt="벤치와 전신 거울이 있는 현관 복도">
+                <img src="images/work-6.jpg" width="1000" height="1250" loading="lazy" alt="벤치와 전신 거울이 있는 현관 복도">
                 <span class="work-info">
                   <span class="work-title">머무는 현관</span>
                   <span class="work-meta">서귀포시 서홍동 · 30평 · 공사 3주</span>
@@ -213,7 +216,7 @@
 
         <ul class="package-list">
           <li class="package-card" data-aos="fade-up">
-            <img src="images/package-1.jpg" alt="책상과 1인용 소파, 수납장이 있는 작은 방">
+            <img src="images/package-1.jpg" width="1000" height="1250" loading="lazy" alt="책상과 1인용 소파, 수납장이 있는 작은 방">
             <div class="package-text">
               <span class="package-num">/01</span>
               <h3>20평대 Studio</h3>
@@ -222,7 +225,7 @@
             </div>
           </li>
           <li class="package-card" data-aos="fade-up" data-aos-delay="100">
-            <img src="images/package-2.jpg" alt="올리브색 소파와 다이닝 테이블이 이어진 거실">
+            <img src="images/package-2.jpg" width="1000" height="1250" loading="lazy" alt="올리브색 소파와 다이닝 테이블이 이어진 거실">
             <div class="package-text">
               <span class="package-num">/02</span>
               <h3>30평대 Family</h3>
@@ -231,7 +234,7 @@
             </div>
           </li>
           <li class="package-card" data-aos="fade-up" data-aos-delay="200">
-            <img src="images/package-3.jpg" alt="테라조 상판 주방과 꽃병이 놓인 원목 식탁">
+            <img src="images/package-3.jpg" width="1000" height="1250" loading="lazy" alt="테라조 상판 주방과 꽃병이 놓인 원목 식탁">
             <div class="package-text">
               <span class="package-num">/03</span>
               <h3>40평대 Signature</h3>
@@ -325,12 +328,13 @@
   </footer>
 
   <!-- 시공 사례 상세 모달 : 평소엔 숨어 있다가 open 클래스가 붙으면 보임 -->
-  <div class="modal work-modal">
+  <!-- role="dialog" : 화면 읽기 프로그램에 모달 창이라는 것을 알려 줌 -->
+  <div class="modal work-modal" role="dialog" aria-modal="true" aria-labelledby="work-modal-title">
     <div class="modal-dim"></div>
     <div class="modal-box">
       <button type="button" class="modal-close" aria-label="닫기">✕</button>
       <p class="section-label">Portfolio</p>
-      <h2 class="modal-title">시공 사례</h2>
+      <h2 class="modal-title" id="work-modal-title">시공 사례</h2>
       <p class="modal-meta">위치 · 평형 · 기간</p>
       <p class="modal-desc">시공 설명</p>
       <a class="btn" href="contact.html">이 스타일로 상담받기</a>

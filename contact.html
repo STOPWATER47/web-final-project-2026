@@ -27,6 +27,9 @@
 </head>
 <body>
 
+  <!-- 키보드로 이동할 때 메뉴를 건너뛰고 바로 본문으로 가는 링크 (평소엔 숨어 있다가 Tab 키로 초점이 오면 보임) -->
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
   <!-- 헤더 (두 페이지 같음) -->
   <header class="header">
     <div class="header-inner">
@@ -52,7 +55,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- 문의하기 : 왼쪽 안내, 오른쪽 입력 폼 -->
     <section class="contact">
       <div class="inner contact-inner">
@@ -79,19 +82,19 @@
           <div class="field name-field">
             <label for="user-name">이름 <span class="required">*</span></label>
             <input type="text" id="user-name" placeholder="홍길동">
-            <p class="error-msg">이름을 입력해 주세요.</p>
+            <p class="error-msg" aria-live="polite">이름을 입력해 주세요.</p>
           </div>
 
           <div class="field email-field">
             <label for="user-email">이메일 <span class="required">*</span></label>
             <input type="email" id="user-email" placeholder="example@email.com">
-            <p class="error-msg email-msg">이메일을 입력해 주세요.</p>
+            <p class="error-msg email-msg" aria-live="polite">이메일을 입력해 주세요.</p>
           </div>
 
           <div class="field phone-field">
             <label for="user-phone">연락처 <span class="required">*</span></label>
             <input type="tel" id="user-phone" placeholder="010-0000-0000">
-            <p class="error-msg phone-msg">연락처를 입력해 주세요.</p>
+            <p class="error-msg phone-msg" aria-live="polite">연락처를 입력해 주세요.</p>
           </div>
 
           <div class="field-row">
@@ -163,12 +166,13 @@
   </footer>
 
   <!-- 신청 완료 모달 : 검사를 통과하면 open 클래스가 붙어서 보임 -->
-  <div class="modal success-modal">
+  <!-- role="dialog" : 화면 읽기 프로그램에 모달 창이라는 것을 알려 줌 -->
+  <div class="modal success-modal" role="dialog" aria-modal="true" aria-labelledby="done-modal-title">
     <div class="modal-dim"></div>
     <div class="modal-box">
       <button type="button" class="modal-close" aria-label="닫기">✕</button>
       <p class="section-label">Thank you</p>
-      <h2 class="modal-title">상담 신청이 완료되었습니다</h2>
+      <h2 class="modal-title" id="done-modal-title">상담 신청이 완료되었습니다</h2>
       <p class="modal-desc">남겨 주신 연락처로 담당 디자이너가 24시간 안에 연락드릴게요.</p>
       <a class="btn" href="index.html">메인으로 돌아가기</a>
     </div>
