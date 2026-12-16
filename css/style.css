@@ -551,8 +551,8 @@ body {
   text-align: center;
 }
 
-/* 4단계를 가로로 나열, 단계마다 둥근 카드
-   (브랜드 소개의 숫자 4칸과 모양이 겹치지 않게 카드 형태로 만듦) */
+/* 4단계를 가로로 나열
+   (브랜드 소개 숫자보다 굵은 윗선과 포인트색 숫자로 구분) */
 .process-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -560,24 +560,15 @@ body {
 }
 
 .process-list li {
-  padding: 32px 28px;
-  border-radius: 24px;
-  background: var(--card);
-  transition: background 0.3s;
+  padding-top: 24px;
+  border-top: 2px solid var(--text);
 }
 
-/* 단계 번호 : 동그라미 안에 숫자 */
 .process-num {
-  display: inline-block;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--point);
-  color: var(--bg);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 48px;
-  text-align: center;
+  font-size: 56px;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--point);
 }
 
 .process-list h3 {
@@ -1116,7 +1107,11 @@ body {
   /* ----- 진행 과정 : 2칸에서 1칸으로 ----- */
   .process-list {
     grid-template-columns: 1fr;
-    row-gap: 16px;
+    row-gap: 32px;
+  }
+
+  .process-num {
+    font-size: 44px;
   }
 
   /* ----- 상담 배너 ----- */
