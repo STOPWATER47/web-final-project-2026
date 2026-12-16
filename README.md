@@ -64,7 +64,7 @@ nightBtn.addEventListener('click', switchNightMode);
 
 **2) 함수가 하는 일, 클래스 추가와 제거**
 
-`switchNightMode` 함수는 먼저 `pageBody.classList.toggle('dark-mode')`를 실행합니다. `toggle`은 클래스가 없으면 붙이고 있으면 떼기 때문에 버튼 하나로 켜고 끌 수 있습니다. 그다음 `classList.contains('dark-mode')`로 지금 다크모드인지 확인해서, 다크모드면 버튼 글자를 `라이트모드`로, 아니면 `다크모드`로 바꿉니다. 버튼 글자가 다음에 누르면 어떻게 되는지를 보여 주도록 한 것입니다.
+`switchNightMode` 함수는 먼저 `pageBody.classList.toggle('dark-mode')`를 실행합니다. `toggle`은 클래스가 없으면 붙이고 있으면 떼기 때문에 버튼 하나로 켜고 끌 수 있습니다. 그다음 `classList.contains('dark-mode')`로 지금 다크모드인지 확인해서, 다크모드면 버튼 글자를 `라이트모드`로, 아니면 `다크모드`로 바꿉니다. 그래서 버튼에는 다음에 누르면 바뀔 모드 이름이 보입니다.
 
 ```js
 function switchNightMode() {
@@ -80,7 +80,7 @@ function switchNightMode() {
 
 **3) CSS에서 색이 바뀌는 원리 (css/style.css)**
 
-`:root`에 배경 `--bg`, 카드 배경 `--card`, 글자 `--text`, 보조 글자 `--sub`, 선 `--line`, 포인트 `--point`, 에러 `--error` 색을 변수로 만들어 두었습니다. 다른 요소들은 색을 직접 쓰지 않고 `var(--bg)`, `var(--text)`처럼 이 변수만 가져다 씁니다.
+`:root`에 배경 `--bg`, 카드 배경 `--card`, 글자 `--text`, 보조 글자 `--sub`, 선 `--line`, 포인트 `--point`, 에러 `--error` 색을 변수로 만들어 두었습니다. 다른 요소들도 색은 `var(--bg)`, `var(--text)`처럼 이 변수로만 지정했습니다.
 
 `body.dark-mode`에는 같은 이름의 변수에 어두운 색 값을 다시 적어 두었습니다. 그래서 JS가 `body`에 `dark-mode` 클래스를 붙이면 변수 값만 어두운 색으로 바뀌고, 변수는 자식 요소에게 상속되기 때문에 헤더, 카드, 폼, 모달, 푸터 색이 한 번에 바뀝니다. 클래스를 떼면 `:root`의 밝은 값으로 돌아갑니다. `body`에는 `transition: background 0.3s, color 0.3s;`를 줘서 색이 0.3초 동안 부드럽게 바뀌게 했습니다.
 
@@ -147,4 +147,4 @@ body {
 
 모바일에서 ☰ 버튼을 누르면 `common.js`에서 `gnbMenu.classList.toggle('open')`으로 `.gnb`에 `open` 클래스를 붙였다 뗍니다. 붙으면 세로 메뉴가 펼쳐지고 버튼 글자가 `✕`로 바뀌며, 다시 누르면 접히고 `☰`로 돌아옵니다. 메뉴 안의 링크를 눌러 이동할 때도 `gnbLinks`의 각 링크에 건 `click` 이벤트에서 `open` 클래스를 빼기 때문에 메뉴가 자동으로 닫힙니다.
 
-결과적으로 PC에서는 메뉴가 헤더 한 줄에 가로로 보이고, 태블릿에서는 간격만 좁아지며, 767px 이하에서는 메뉴가 숨겨지고 ☰ 버튼으로 여닫는 세로 메뉴가 됩니다.
+화면 너비별로 보면 PC에서는 메뉴가 헤더 한 줄에 가로로 보이고, 태블릿에서는 간격만 좁아지며, 767px 이하에서는 메뉴가 숨겨지고 ☰ 버튼으로 여닫는 세로 메뉴가 됩니다.
