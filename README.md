@@ -117,7 +117,7 @@ body {
     </nav>
     <div class="header-btns">
       <button type="button" class="theme-btn">다크모드</button>
-      <button type="button" class="menu-btn" aria-label="메뉴 열기">☰</button>
+      <button type="button" class="menu-btn" aria-label="메뉴 열고 닫기">☰</button>
     </div>
   </div>
 </header>
@@ -144,6 +144,6 @@ body {
 - `.gnb-list` : `flex-direction: column`으로 메뉴를 세로로 쌓고, `gap: 0`, `padding-bottom: 12px`로 간격을 다시 잡았습니다.
 - `.gnb-list a` : `display: block`, `padding: 12px 0`, `border-top: 1px solid var(--line)`을 줘서 메뉴 한 줄 전체가 눌리는 칸이 되고 사이에 구분선이 생깁니다.
 
-모바일에서 ☰ 버튼을 누르면 `common.js`에서 `gnbMenu.classList.toggle('open')`으로 `.gnb`에 `open` 클래스를 붙였다 뗍니다. 붙으면 세로 메뉴가 펼쳐지고 버튼 글자가 `✕`로 바뀌며, 다시 누르면 접히고 `☰`로 돌아옵니다.
+모바일에서 ☰ 버튼을 누르면 `common.js`에서 `gnbMenu.classList.toggle('open')`으로 `.gnb`에 `open` 클래스를 붙였다 뗍니다. 붙으면 세로 메뉴가 펼쳐지고 버튼 글자가 `✕`로 바뀌며, 다시 누르면 접히고 `☰`로 돌아옵니다. 메뉴 안의 링크를 눌러 이동할 때도 `gnbLinks`의 각 링크에 건 `click` 이벤트에서 `open` 클래스를 빼기 때문에 메뉴가 자동으로 닫힙니다.
 
 결과적으로 PC에서는 메뉴가 헤더 한 줄에 가로로 보이고, 태블릿에서는 간격만 좁아지며, 767px 이하에서는 메뉴가 숨겨지고 ☰ 버튼으로 여닫는 세로 메뉴가 됩니다.
