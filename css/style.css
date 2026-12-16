@@ -1003,9 +1003,10 @@ body {
     letter-spacing: -2px;
   }
 
+  /* 소파도 글자 크기를 따라 vw 로 겹치게 해서 PC 와 같은 모양 유지 */
   .hero-sofa {
-    width: 100%;
-    margin-top: -18px;
+    width: 85%;
+    margin-top: -7vw;
   }
 
   /* 문구와 태그를 세로로 쌓기 */
