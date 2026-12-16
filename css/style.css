@@ -108,6 +108,14 @@ body {
   color: var(--point);
 }
 
+/* 메인 섹션 4개의 위아래 여백 (같은 값이라 한 번에) */
+.about,
+.works,
+.package,
+.process {
+  padding: 120px 0;
+}
+
 /* 섹션 제목 */
 .section-title {
   font-size: 40px;
@@ -262,10 +270,6 @@ body {
 
 
 /* ---------- 6. 메인 - 브랜드 소개 ---------- */
-.about {
-  padding: 120px 0;
-}
-
 /* 왼쪽 제목, 오른쪽 내용, 2칸 그리드 */
 .about-inner {
   display: grid;
@@ -320,7 +324,6 @@ body {
 
 /* ---------- 7. 메인 - 시공 사례 (Swiper) ---------- */
 .works {
-  padding: 120px 0;
   background: var(--card);
   transition: background 0.3s;
 }
@@ -383,7 +386,12 @@ body {
   display: none;
 }
 
-/* Swiper 점, 화살표 색을 브랜드 색으로 */
+/* Swiper 점, 화살표 색을 브랜드 색으로
+   기본 점은 검정이라 다크모드에서 안 보여서 글자색 변수로 바꿈 */
+.works-swiper .swiper-pagination-bullet {
+  background: var(--text);
+}
+
 .works-swiper .swiper-pagination-bullet-active {
   background: var(--point);
 }
@@ -406,10 +414,6 @@ body {
 
 
 /* ---------- 8. 메인 - 평형별 패키지 ---------- */
-.package {
-  padding: 120px 0;
-}
-
 .package-head {
   margin-bottom: 40px;
 }
@@ -478,7 +482,6 @@ body {
 
 /* ---------- 9. 메인 - 진행 과정 ---------- */
 .process {
-  padding: 120px 0;
   border-top: 1px solid var(--line);
 }
 
@@ -487,7 +490,8 @@ body {
   text-align: center;
 }
 
-/* 4단계를 가로로 나열 */
+/* 4단계를 가로로 나열, 단계마다 둥근 카드
+   (브랜드 소개의 숫자 4칸과 모양이 겹치지 않게 카드 형태로 만듦) */
 .process-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -495,15 +499,24 @@ body {
 }
 
 .process-list li {
-  padding-top: 24px;
-  border-top: 2px solid var(--text);
+  padding: 32px 28px;
+  border-radius: 24px;
+  background: var(--card);
+  transition: background 0.3s;
 }
 
+/* 단계 번호 : 동그라미 안에 숫자 */
 .process-num {
-  font-size: 56px;
-  font-weight: 200;
-  line-height: 1;
-  color: var(--point);
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--point);
+  color: var(--bg);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 48px;
+  text-align: center;
 }
 
 .process-list h3 {
@@ -542,7 +555,8 @@ body {
   opacity: 0.85;
 }
 
-/* 배너 안 버튼은 어두운 배경 위라서 항상 밝은 색 */
+/* 배너 안 버튼은 어두운 사진 위라서 다크모드여도 항상 밝은 색
+   (변수를 쓰면 다크모드에서 어두워지므로 색을 직접 적음) */
 .banner .btn {
   background: #f3eee7;
   color: #2b2420;
@@ -623,6 +637,13 @@ body {
   resize: vertical;
 }
 
+/* 안내 글자(placeholder)도 다크모드에서 잘 보이게 보조 글자색 사용 */
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--sub);
+  opacity: 0.8;
+}
+
 /* 입력창에 커서가 놓이면 테두리 색 변경 */
 .field input:focus,
 .field select:focus,
@@ -670,7 +691,7 @@ body {
 
 
 /* ---------- 12. 모달 ---------- */
-/* 딤드 : 화면 전체를 덮는 어두운 배경, 평소에는 숨김 */
+/* 모달 전체 : 평소에는 숨김 */
 .modal {
   display: none;
   position: fixed;
@@ -682,6 +703,15 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
+}
+
+/* 딤드 : 화면 전체를 덮는 어두운 배경. 이 부분을 눌러도 모달이 닫힘 */
+.modal-dim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background: rgba(0, 0, 0, 0.6);
 }
 
@@ -690,8 +720,10 @@ body {
   display: flex;
 }
 
+/* 내용 상자는 딤드보다 위에 오도록 z-index */
 .modal-box {
   position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 520px;
   padding: 48px 40px 40px;
@@ -819,9 +851,17 @@ body {
     height: 420px;
   }
 
-  /* 패키지 카드 높이만 줄임 (3칸 유지) */
+  /* 패키지 : 3칸 유지, 카드가 좁아지니 높이와 글자 여백을 줄임 */
   .package-card {
     height: 460px;
+  }
+
+  .package-text {
+    padding: 100px 20px 20px;
+  }
+
+  .package-text h3 {
+    font-size: 22px;
   }
 
   /* 진행 과정 : 4칸에서 2칸으로 */
@@ -897,8 +937,9 @@ body {
     padding: 56px 20px 40px;
   }
 
+  /* 작은 폰(320px)에서도 글자가 안 잘리게 화면 너비에 맞춰 크기 조절 */
   .hero-title {
-    font-size: 56px;
+    font-size: 15vw;
     letter-spacing: -2px;
   }
 
@@ -985,11 +1026,7 @@ body {
   /* ----- 진행 과정 : 2칸에서 1칸으로 ----- */
   .process-list {
     grid-template-columns: 1fr;
-    row-gap: 32px;
-  }
-
-  .process-num {
-    font-size: 44px;
+    row-gap: 16px;
   }
 
   /* ----- 상담 배너 ----- */
