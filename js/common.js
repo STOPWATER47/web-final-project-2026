@@ -23,6 +23,16 @@ burgerBtn.addEventListener('click', function () {
   }
 });
 
+// 메뉴 안의 링크를 누르면 메뉴를 닫음 (같은 페이지 안에서 이동할 때 메뉴가 열린 채로 남지 않게)
+const gnbLinks = document.querySelectorAll('.gnb-list a');
+
+gnbLinks.forEach(function (gnbLink) {
+  gnbLink.addEventListener('click', function () {
+    gnbMenu.classList.remove('open');
+    burgerBtn.textContent = '☰';
+  });
+});
+
 
 /* ---------- 2. 다크모드 ---------- */
 // 헤더의 다크모드 버튼과, 클래스를 붙일 body 를 가져옴

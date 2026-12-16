@@ -14,6 +14,7 @@ const caseTitle = document.querySelector('.work-modal .modal-title');
 const caseInfo = document.querySelector('.work-modal .modal-meta');
 const caseStory = document.querySelector('.work-modal .modal-desc');
 const caseCloseBtn = document.querySelector('.work-modal .modal-close');
+const caseDim = document.querySelector('.work-modal .modal-dim');
 
 // 카드마다 클릭 이벤트를 걸어 줌
 caseCards.forEach(function (caseCard) {
@@ -28,10 +29,14 @@ caseCards.forEach(function (caseCard) {
   });
 });
 
-// ✕ 버튼을 누르면 open 클래스를 빼서 다시 숨김
-caseCloseBtn.addEventListener('click', function () {
+// 모달을 닫는 함수 : open 클래스를 빼서 다시 숨김
+function closeCaseModal() {
   caseModal.classList.remove('open');
-});
+}
+
+// ✕ 버튼이나 바깥 어두운 부분(딤드)을 누르면 닫힘
+caseCloseBtn.addEventListener('click', closeCaseModal);
+caseDim.addEventListener('click', closeCaseModal);
 
 
 /* ---------- 2. Swiper 슬라이더 ---------- */
