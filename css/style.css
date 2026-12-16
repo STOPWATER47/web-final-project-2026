@@ -40,6 +40,7 @@ a {
 img {
   display: block;
   max-width: 100%;
+  height: auto;   /* img 태그에 width, height 를 적어도 비율이 유지되게 */
 }
 
 button,
@@ -92,6 +93,23 @@ body {
 
 
 /* ---------- 3. 공통 요소 ---------- */
+/* 본문 바로가기 : 평소엔 화면 위로 숨기고, Tab 키로 초점이 오면 내려와서 보임 */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 /* 내용 영역 가운데 정렬 + 최대 너비 */
 .inner {
   max-width: 1280px;
@@ -733,8 +751,10 @@ body {
 
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 20px;
+  top: 12px;
+  right: 12px;
+  width: 44px;    /* 손가락으로 누르기 쉽게 버튼 크기를 키움 */
+  height: 44px;
   font-size: 20px;
 }
 
