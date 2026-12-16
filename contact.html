@@ -47,7 +47,7 @@
         <!-- 다크모드 토글 버튼 -->
         <button type="button" class="theme-btn">다크모드</button>
         <!-- 햄버거 메뉴 버튼 (모바일에서만 보임) -->
-        <button type="button" class="menu-btn" aria-label="메뉴 열기">☰</button>
+        <button type="button" class="menu-btn" aria-label="메뉴 열고 닫기">☰</button>
       </div>
     </div>
   </header>
@@ -91,7 +91,7 @@
           <div class="field phone-field">
             <label for="user-phone">연락처 <span class="required">*</span></label>
             <input type="tel" id="user-phone" placeholder="010-0000-0000">
-            <p class="error-msg">연락처를 입력해 주세요.</p>
+            <p class="error-msg phone-msg">연락처를 입력해 주세요.</p>
           </div>
 
           <div class="field-row">
@@ -164,6 +164,7 @@
 
   <!-- 신청 완료 모달 : 검사를 통과하면 open 클래스가 붙어서 보임 -->
   <div class="modal success-modal">
+    <div class="modal-dim"></div>
     <div class="modal-box">
       <button type="button" class="modal-close" aria-label="닫기">✕</button>
       <p class="section-label">Thank you</p>
