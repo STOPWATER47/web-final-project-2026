@@ -1,0 +1,1162 @@
+/* =========================================================
+   결담 인테리어 (GYEOLDAM Interior) - 공통 스타일
+   index.html, contact.html 두 페이지가 함께 사용
+   ---------------------------------------------------------
+   1. reset (기본 스타일 초기화)
+   2. 색상 변수 (라이트, 다크모드)
+   3. 공통 요소 (inner, 제목, 버튼)
+   4. 헤더, GNB
+   5. 메인 - 히어로
+   6. 메인 - 브랜드 소개
+   7. 메인 - 시공 사례 (Swiper)
+   8. 메인 - 평형별 패키지
+   9. 메인 - 진행 과정
+   10. 메인 - 상담 배너
+   11. 문의하기 페이지 (폼)
+   12. 모달
+   13. 푸터
+   14. 반응형 - 태블릿 (1439px 이하)
+   15. 반응형 - 모바일 (767px 이하)
+   ========================================================= */
+
+
+/* ---------- 1. reset (기본 스타일 초기화) ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;   /* img 태그에 width, height 를 적어도 비율이 유지되게 */
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+
+/* ---------- 2. 색상 변수 ---------- */
+/* 라이트 모드 (기본) */
+:root {
+  --bg: #f3eee7;          /* 페이지 배경 */
+  --card: #fbf8f4;        /* 카드, 폼 배경 */
+  --text: #2b2420;        /* 기본 글자 */
+  --sub: #6f655c;         /* 보조 글자 */
+  --line: #ddd3c7;        /* 테두리, 구분선 */
+  --point: #6b4a35;       /* 포인트 색 (월넛) */
+  --error: #c0392b;       /* 에러 */
+}
+
+/* 다크 모드 : body 에 dark-mode 클래스가 붙으면 같은 변수의 값만 바꿔서 덮어쓰기 */
+body.dark-mode {
+  --bg: #1c1916;
+  --card: #2a2521;
+  --text: #ede6dc;
+  --sub: #b5aa9d;
+  --line: #3d3630;
+  --point: #c99b74;
+  --error: #ff7b6b;
+}
+
+body {
+  font-family: "Pretendard", "Malgun Gothic", sans-serif;
+  line-height: 1.6;
+  word-break: keep-all;
+  background: var(--bg);
+  color: var(--text);
+  /* 다크모드로 바뀔 때 색이 부드럽게 전환되도록 */
+  transition: background 0.3s, color 0.3s;
+}
+
+
+/* ---------- 3. 공통 요소 ---------- */
+/* 본문 바로가기 : 평소엔 화면 위로 숨기고, Tab 키로 초점이 오면 내려와서 보임 */
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* 내용 영역 가운데 정렬 + 최대 너비 */
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* 섹션 위 작은 영문 라벨 */
+.section-label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--point);
+}
+
+/* 메인 섹션 4개의 위아래 여백 (같은 값이라 한 번에) */
+.about,
+.material,
+.works,
+.package,
+.process {
+  padding: 120px 0;
+}
+
+/* 섹션 제목 */
+.section-title {
+  font-size: 40px;
+  line-height: 1.3;
+}
+
+/* 둥근 공통 버튼 */
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 50px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  background: var(--point);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+
+/* ---------- 4. 헤더, GNB ---------- */
+.header {
+  /* 스크롤해도 화면 위에 붙어 있도록 */
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1280px;
+  height: 72px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.gnb-list {
+  display: flex;
+  gap: 40px;
+}
+
+.gnb-list a {
+  font-size: 15px;
+  transition: color 0.2s;
+}
+
+.gnb-list a:hover {
+  color: var(--point);
+}
+
+.header-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 다크모드 토글 버튼 */
+.theme-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--text);
+  border-radius: 50px;
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.theme-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* 햄버거 버튼 : PC, 태블릿에서는 숨기고 모바일에서만 보이게 (15번 참고) */
+.menu-btn {
+  display: none;
+  font-size: 24px;
+  line-height: 1;
+}
+
+
+/* ---------- 5. 메인 - 히어로 ---------- */
+.hero {
+  padding: 80px 40px 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* 큰 브랜드명 : z-index 1 이라서 소파보다 뒤에 깔림 */
+.hero-title {
+  position: relative;
+  z-index: 1;
+  font-size: 220px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -8px;
+}
+
+/* 배경을 지운 소파 : z-index 2 라서 글자보다 앞에 옴,
+   위쪽 margin 을 음수로 줘서 글자 아랫부분을 덮도록 끌어올림 */
+.hero-sofa {
+  position: relative;
+  z-index: 2;
+  width: 900px;
+  margin: -120px auto 0;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  max-width: 1200px;
+  margin: 32px auto 0;
+  text-align: left;
+}
+
+.hero-copy {
+  font-size: 18px;
+}
+
+.hero-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.hero-tags li {
+  padding: 6px 16px;
+  border: 1px solid var(--text);
+  border-radius: 50px;
+  font-size: 14px;
+}
+
+/* 마지막 태그만 색을 채움 */
+.hero-tags .tag-fill {
+  background: var(--text);
+  color: var(--bg);
+}
+
+
+/* ---------- 6. 메인 - 브랜드 소개 ---------- */
+/* 왼쪽 제목, 오른쪽 내용, 2칸 그리드 */
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+.about-text {
+  font-size: 28px;
+  line-height: 1.6;
+}
+
+/* 강조 단어는 기울이지 않고 포인트 색으로 */
+.about-text em {
+  font-style: normal;
+  color: var(--point);
+}
+
+/* 숫자 4칸 */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+.about-stats li {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.about-stats strong {
+  display: block;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.about-stats span {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.about-img {
+  width: 100%;
+  height: 520px;
+  margin-top: 80px;
+  border-radius: 32px;
+  object-fit: cover;
+}
+
+
+/* ---------- 6-1. 메인 - 자재 팔레트 ---------- */
+.material {
+  border-top: 1px solid var(--line);
+}
+
+/* 제목 : 굵은 영문 대문자 */
+.material-title {
+  margin-bottom: 48px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* 견본 6개를 한 줄로 */
+.material-list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+
+/* 재료 사진을 동그랗게 잘라서 견본처럼 */
+.swatch {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 재료 이름 : 작은 영문 대문자 */
+.material-name {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 7. 메인 - 시공 사례 (Swiper) ---------- */
+.works {
+  background: var(--card);
+  transition: background 0.3s;
+}
+
+.works-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 40px;
+}
+
+.works-guide {
+  color: var(--sub);
+}
+
+/* 슬라이드 아래 점(pagination)이 들어갈 공간 */
+.works-swiper {
+  padding-bottom: 48px;
+}
+
+/* 카드 = 버튼. 사진 + 아래 글자 */
+.work-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.work-card img {
+  width: 100%;
+  height: 420px;
+  border-radius: 24px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* 마우스를 올리면 사진이 살짝 커짐 */
+.work-card:hover img {
+  transform: scale(1.03);
+}
+
+.work-info {
+  display: block;
+  padding: 16px 4px 0;
+}
+
+.work-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.work-meta {
+  display: block;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+/* 설명 글은 카드에서는 숨기고, 모달에서만 보여 줌 */
+.work-desc {
+  display: none;
+}
+
+/* Swiper 점, 화살표 색을 브랜드 색으로
+   기본 점은 검정이라 다크모드에서 안 보여서 글자색 변수로 바꿈 */
+.works-swiper .swiper-pagination-bullet {
+  background: var(--text);
+}
+
+.works-swiper .swiper-pagination-bullet-active {
+  background: var(--point);
+}
+
+.works-swiper .swiper-button-prev,
+.works-swiper .swiper-button-next {
+  top: 210px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.works-swiper .swiper-button-prev::after,
+.works-swiper .swiper-button-next::after {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+
+/* ---------- 8. 메인 - 평형별 패키지 ---------- */
+.package-head {
+  margin-bottom: 40px;
+}
+
+.package-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* 세로로 긴 둥근 카드 : 사진 위에 글자를 겹쳐 올림 */
+.package-card {
+  position: relative;
+  height: 560px;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.package-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.package-card:hover img {
+  transform: scale(1.05);
+}
+
+/* 사진 아래쪽을 어둡게 해서 흰 글자가 잘 읽히도록 */
+.package-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 120px 28px 28px;
+  background: linear-gradient(transparent, rgba(20, 16, 13, 0.8));
+  color: #fff;
+}
+
+.package-num {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.package-text h3 {
+  margin: 4px 0;
+  font-size: 26px;
+}
+
+.package-text p {
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.package-text strong {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 16px;
+  border: 1px solid #fff;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* ---------- 9. 메인 - 진행 과정 ---------- */
+.process {
+  border-top: 1px solid var(--line);
+}
+
+.process-head {
+  margin-bottom: 56px;
+  text-align: center;
+}
+
+/* 4단계를 가로로 나열
+   (브랜드 소개 숫자보다 굵은 윗선과 포인트색 숫자로 구분) */
+.process-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.process-list li {
+  padding-top: 24px;
+  border-top: 2px solid var(--text);
+}
+
+.process-num {
+  font-size: 56px;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--point);
+}
+
+.process-list h3 {
+  margin: 16px 0 8px;
+  font-size: 22px;
+}
+
+.process-list p {
+  color: var(--sub);
+}
+
+
+/* ---------- 10. 메인 - 상담 배너 ---------- */
+.banner {
+  /* 사진 위에 어두운 색을 한 겹 덮어 글자가 잘 보이게 */
+  background-image:
+    linear-gradient(rgba(20, 16, 13, 0.55), rgba(20, 16, 13, 0.55)),
+    url("../images/banner.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  text-align: center;
+}
+
+.banner-inner {
+  padding: 140px 40px;
+}
+
+.banner h2 {
+  font-size: 48px;
+}
+
+.banner p {
+  margin: 12px 0 32px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+/* 배너 안 버튼은 어두운 사진 위라서 다크모드여도 항상 밝은 색
+   (변수를 쓰면 다크모드에서 어두워지므로 색을 직접 적음) */
+.banner .btn {
+  background: #f3eee7;
+  color: #2b2420;
+}
+
+.banner .btn:hover {
+  background: #fff;
+}
+
+
+/* ---------- 11. 문의하기 페이지 (폼) ---------- */
+.contact {
+  padding: 100px 0 120px;
+}
+
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+}
+
+.contact-text {
+  margin: 24px 0 40px;
+  font-size: 18px;
+  color: var(--sub);
+}
+
+.contact-info li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.contact-info strong {
+  display: inline-block;
+  width: 88px;
+}
+
+.contact-form {
+  padding: 48px;
+  border-radius: 32px;
+  background: var(--card);
+  transition: background 0.3s;
+}
+
+.field {
+  margin-bottom: 24px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.required {
+  color: var(--error);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.field input,
+.field select {
+  height: 54px;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+/* 안내 글자(placeholder)도 다크모드에서 잘 보이게 보조 글자색 사용 */
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--sub);
+  opacity: 0.8;
+}
+
+/* 입력창에 커서가 놓이면 테두리 색 변경 */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--point);
+}
+
+/* 평형, 상담 희망일은 한 줄에 2칸 */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* 에러 메시지 : 평소에는 숨김 */
+.error-msg {
+  display: none;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--error);
+}
+
+/* 검사에서 틀리면 JS 가 .field 에 error 클래스를 붙임 : 빨간 테두리 + 메시지 표시 */
+.field.error input,
+.field.error input:focus {
+  border-color: var(--error);
+}
+
+.field.error .error-msg {
+  display: block;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* 버튼 아래 개인정보 안내 문구 */
+.form-notice {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--sub);
+  text-align: center;
+}
+
+
+/* ---------- 12. 모달 ---------- */
+/* 모달 전체 : 평소에는 숨김 */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* 딤드 : 화면 전체를 덮는 어두운 배경. 이 부분을 눌러도 모달이 닫힘 */
+.modal-dim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* open 클래스가 붙으면 flex 로 보이면서 박스를 가운데 정렬 */
+.modal.open {
+  display: flex;
+}
+
+/* 내용 상자는 딤드보다 위에 오도록 z-index */
+.modal-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 40px 40px;
+  border-radius: 24px;
+  background: var(--bg);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;    /* 손가락으로 누르기 쉽게 버튼 크기를 키움 */
+  height: 44px;
+  font-size: 20px;
+}
+
+.modal-title {
+  font-size: 28px;
+  line-height: 1.3;
+}
+
+.modal-meta {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.modal-desc {
+  margin: 20px 0 32px;
+}
+
+
+/* ---------- 13. 푸터 ---------- */
+.footer {
+  padding: 64px 0 40px;
+  border-top: 1px solid var(--line);
+}
+
+/* 브랜드 소개, 고객센터, 바로가기 3칸 (브랜드 칸만 넓게) */
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-brand p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.footer-title {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.footer-col p,
+.footer-menu a {
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--sub);
+}
+
+/* 전화번호만 크게 */
+.footer-col .footer-tel {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.footer-menu a {
+  transition: color 0.2s;
+}
+
+.footer-menu a:hover {
+  color: var(--point);
+}
+
+/* 회사 정보, 저작권 */
+.footer-bottom {
+  padding-top: 24px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.copyright {
+  margin-top: 4px;
+}
+
+
+/* =========================================================
+   14. 반응형 - 태블릿 (768px ~ 1439px)
+   PC 기준으로 작성한 값 중 바뀌는 것만 덮어쓰기
+   ========================================================= */
+@media (max-width: 1439px) {
+
+  .section-title {
+    font-size: 34px;
+  }
+
+  .gnb-list {
+    gap: 28px;
+  }
+
+  /* 히어로 : 글자와 소파를 함께 줄이고, 겹치는 정도도 같이 줄임 */
+  .hero-title {
+    font-size: 150px;
+    letter-spacing: -5px;
+  }
+
+  .hero-sofa {
+    width: 640px;
+    margin-top: -80px;
+  }
+
+  .about-text {
+    font-size: 24px;
+  }
+
+  .about-stats strong {
+    font-size: 40px;
+  }
+
+  .about-img {
+    height: 420px;
+  }
+
+  /* 패키지 : 3칸 유지, 카드가 좁아지니 높이와 글자 여백을 줄임 */
+  .package-card {
+    height: 460px;
+  }
+
+  .package-text {
+    padding: 100px 20px 20px;
+  }
+
+  .package-text h3 {
+    font-size: 22px;
+  }
+
+  /* 자재 팔레트 : 6칸 유지, 견본 크기만 줄임 */
+  .swatch {
+    width: 96px;
+    height: 96px;
+  }
+
+  /* 진행 과정 : 4칸에서 2칸으로 */
+  .process-list {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
+
+  .contact-inner {
+    gap: 48px;
+  }
+
+  .contact-form {
+    padding: 36px;
+  }
+}
+
+
+/* =========================================================
+   15. 반응형 - 모바일 (767px 이하)
+   태블릿 값 위에 다시 덮어쓰기
+   ========================================================= */
+@media (max-width: 767px) {
+
+  .inner,
+  .header-inner {
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  /* ----- GNB 를 햄버거 메뉴로 ----- */
+  .header-inner {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 64px;
+  }
+
+  /* 햄버거 버튼 보이기 */
+  .menu-btn {
+    display: block;
+  }
+
+  /* 메뉴는 숨기고, 한 줄을 모두 차지하도록 순서를 맨 뒤로 */
+  .gnb {
+    display: none;
+    order: 3;
+    width: 100%;
+  }
+
+  /* 햄버거 버튼을 눌러 open 클래스가 붙으면 메뉴 표시 */
+  .gnb.open {
+    display: block;
+  }
+
+  /* 가로 메뉴를 세로로 쌓기 */
+  .gnb-list {
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 12px;
+  }
+
+  .gnb-list a {
+    display: block;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ----- 히어로 ----- */
+  .hero {
+    padding: 56px 20px 40px;
+  }
+
+  /* 작은 폰(320px)에서도 글자가 안 잘리게 화면 너비에 맞춰 크기 조절 */
+  .hero-title {
+    font-size: 15vw;
+    letter-spacing: -2px;
+  }
+
+  /* 소파도 글자 크기를 따라 vw 로 겹치게 해서 PC 와 같은 모양 유지 */
+  .hero-sofa {
+    width: 85%;
+    margin-top: -7vw;
+  }
+
+  /* 문구와 태그를 세로로 쌓기 */
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .hero-copy {
+    font-size: 16px;
+  }
+
+  .hero-tags {
+    flex-wrap: wrap;
+  }
+
+  /* ----- 브랜드 소개 : 2칸에서 1칸으로 ----- */
+  .about,
+  .material,
+  .works,
+  .package,
+  .process {
+    padding: 80px 0;
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-text {
+    font-size: 20px;
+  }
+
+  /* 숫자 4칸에서 2칸으로 */
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 40px;
+  }
+
+  .about-stats strong {
+    font-size: 32px;
+  }
+
+  .about-img {
+    height: 260px;
+    margin-top: 48px;
+    border-radius: 20px;
+  }
+
+  /* ----- 자재 팔레트 : 견본 6칸에서 3칸으로 ----- */
+  .material-title {
+    margin-bottom: 32px;
+    font-size: 18px;
+  }
+
+  .material-name {
+    font-size: 11px;
+  }
+
+  .material-list {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 28px;
+  }
+
+  .swatch {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* ----- 시공 사례 ----- */
+  .works-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .work-card img {
+    height: 300px;
+  }
+
+  /* 모바일은 손가락으로 넘기므로 화살표 숨김 */
+  .works-swiper .swiper-button-prev,
+  .works-swiper .swiper-button-next {
+    display: none;
+  }
+
+  /* ----- 패키지 : 3칸에서 1칸으로 ----- */
+  .package-list {
+    grid-template-columns: 1fr;
+  }
+
+  .package-card {
+    height: 380px;
+    border-radius: 24px;
+  }
+
+  /* ----- 진행 과정 : 2칸에서 1칸으로 ----- */
+  .process-list {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .process-num {
+    font-size: 44px;
+  }
+
+  /* ----- 상담 배너 ----- */
+  .banner-inner {
+    padding: 96px 20px;
+  }
+
+  .banner h2 {
+    font-size: 30px;
+  }
+
+  /* ----- 문의하기 : 2칸에서 1칸으로 ----- */
+  .contact {
+    padding: 56px 0 80px;
+  }
+
+  .contact-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contact-form {
+    padding: 28px 20px;
+    border-radius: 24px;
+  }
+
+  /* 평형, 희망일도 한 줄에 1칸 */
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* ----- 모달 ----- */
+  .modal-box {
+    padding: 40px 24px 28px;
+  }
+
+  .modal-title {
+    font-size: 22px;
+  }
+
+  /* ----- 푸터 : 3칸에서 1칸으로 ----- */
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
